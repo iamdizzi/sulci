@@ -257,7 +257,7 @@
       if (e.key === " " && e.target === el.canvas) { e.preventDefault(); reveal(); }
       else if (/^[1-4]$/.test(e.key) && revealed) { e.preventDefault(); rate(+e.key - 1); }
     });
-    window.gyriRepaint = [...(window.gyriRepaint || []), () => pad.redraw()];
+    window.sulciRepaint = [...(window.sulciRepaint || []), () => pad.redraw()];
     load();
   }
 
@@ -320,7 +320,7 @@
       ratings.hidden = true;
       setTimeout(() => { i = (i + 1) % DESK_CARDS.length; load(); show.focus({ preventScroll: true }); }, reduceMotion.matches ? 300 : 800);
     }));
-    window.gyriRepaint = [...(window.gyriRepaint || []), () => pad.redraw()];
+    window.sulciRepaint = [...(window.sulciRepaint || []), () => pad.redraw()];
     load();
   }
 
@@ -389,7 +389,7 @@
       $$("meta[name='theme-color']").forEach((m) => m.setAttribute("content", values[0]));
       $$(".swatch", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
       $$("#modes input").forEach((r) => { r.checked = r.value === mode; });
-      (window.gyriRepaint || []).forEach((f) => f());
+      (window.sulciRepaint || []).forEach((f) => f());
     };
 
     for (const [name, t] of Object.entries(THEMES)) {
