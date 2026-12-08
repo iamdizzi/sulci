@@ -111,7 +111,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; font-weight: 700; margin-bottom: .35e
 }
 .header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font: 800 1.35rem/1 var(--display); }
-.brand img { border-radius: 8px; }
+.brand img { display: block; }
 .site-nav { display: flex; gap: 1.4rem; margin-left: auto; }
 .site-nav a { color: var(--text-2); text-decoration: none; font-weight: 500; font-size: 1rem; }
 .site-nav a:hover { color: var(--text); }
