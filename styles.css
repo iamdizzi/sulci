@@ -137,9 +137,14 @@ h3 { font-size: 1.2rem; line-height: 1.25; font-weight: 700; margin-bottom: .35e
 .step { display: block; color: color-mix(in srgb, var(--text) 55%, var(--bg)); transition: color .45s ease; }
 .step.is-current { color: var(--text); }
 .step.is-done { color: color-mix(in srgb, var(--text) 75%, var(--bg)); }
+/* The current step's full stop becomes the blue dot: one dot, not two.
+   The stop stays in the text for screen readers. */
+.step.is-current .stop {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 .step.is-current::after {
-  content: ""; display: inline-block; width: .16em; height: .16em; margin-left: .12em;
-  border-radius: 50%; background: var(--accent); vertical-align: .08em;
+  content: ""; display: inline-block; width: .16em; height: .16em; margin-left: .05em;
+  border-radius: 50%; background: var(--accent); vertical-align: 0;
 }
 
 .lede { font-size: clamp(1.15rem, 1.6vw, 1.3rem); color: var(--text-2); max-width: 34ch; }
