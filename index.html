@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sulci: write your answer before you flip the card</title>
-  <meta name="description" content="Sulci is a flashcard app for iPhone, iPad, Apple Watch and Mac. Work out each answer by hand, then flip the card. Opens your Anki decks, schedules with FSRS, and costs $9.99 once after a free 7-day trial.">
+  <meta name="description" content="Sulci is a flashcard app for iPhone, iPad, Apple Watch and Mac. Work out each answer by hand, then flip the card. Opens your Anki decks, schedules with FSRS, syncs your iPhone, iPad and Mac through iCloud, and costs $9.99 once after a free 7-day trial.">
   <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Sulci: write your answer before you flip the card">
-  <meta property="og:description" content="Handwritten flashcards for iPhone, iPad, Apple Watch and Mac. Opens your Anki decks. $9.99 once, no subscription.">
+  <meta property="og:description" content="Handwritten flashcards for iPhone, iPad, Apple Watch and Mac, kept in sync with iCloud. Opens your Anki decks. $9.99 once, no subscription.">
   <meta property="og:type" content="website">
   <!-- Absolute URLs: change the domain here when the custom domain goes live. -->
   <link rel="canonical" href="https://sulci.app/">
@@ -307,8 +307,25 @@
       </div>
     </section>
 
+    <!-- iCloud sync: claims checked against ICloudSync, SyncSettingsView and the privacy policy. -->
+    <section class="section" id="sync" aria-labelledby="sync-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="sync-title">Start on the train. Finish at your desk.</h2>
+          <p class="section-lede">Turn on iCloud sync, and your decks, review history and media follow you between your iPhone, iPad and Mac.</p>
+        </div>
+        <ul class="ticks">
+          <li>Your cards live in your own private iCloud database, under your Apple Account. Sulci runs no server and can’t see them.</li>
+          <li>Sync Automatically syncs when you open Sulci and when you come back to it. You can also sync by hand any time.</li>
+          <li>Turn on Sync Settings with iCloud to bring your saved pens, saved searches and display preferences along too.</li>
+          <li>Apple Watch gets its cards from your iPhone, so it stays in step as well.</li>
+          <li>Sync is optional. Sulci works the same with it off, and you can use a compatible HTTPS server instead.</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Everything else: grouped lists, not a card grid. -->
-    <section class="section" aria-labelledby="more-title">
+    <section class="section section-tint" aria-labelledby="more-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="more-title">And everything you’d look for in a serious flashcard app.</h2>
@@ -325,13 +342,13 @@
           <section aria-labelledby="g-access"><h3 id="g-access">For everyone</h3>
             <ul><li>VoiceOver, Voice Control and Switch Control, down to the Sketchpad</li><li>Increase Contrast and Reduce Motion</li><li>Large text that reflows</li><li>Right-to-left languages</li></ul></section>
           <section aria-labelledby="g-private"><h3 id="g-private">Yours, privately</h3>
-            <ul><li>No account needed</li><li>No ads, tracking or analytics</li><li>Automatic daily or weekly backups</li><li>Full .colpkg backups you can save anywhere</li><li>Optional sync with a compatible HTTPS server</li></ul></section>
+            <ul><li>No account needed</li><li>iCloud sync between iPhone, iPad and Mac</li><li>No ads, tracking or analytics</li><li>Automatic daily or weekly backups</li><li>Full .colpkg backups you can save anywhere</li><li>Or sync with a compatible HTTPS server</li></ul></section>
         </div>
       </div>
     </section>
 
     <!-- Themes: the picker reskins this page. -->
-    <section class="section section-tint" aria-labelledby="theme-title">
+    <section class="section" aria-labelledby="theme-title">
       <div class="wrap split">
         <div>
           <h2 id="theme-title">Nine themes. Try them on this page.</h2>
@@ -355,7 +372,7 @@
     </section>
 
     <!-- Pricing -->
-    <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <section class="section section-tint" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="pricing-title">Try it for a week. Then pay once.</h2>
@@ -387,7 +404,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section section-tint" id="faq" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap narrow">
         <h2 id="faq-title">Questions</h2>
         <details>
@@ -396,7 +413,11 @@
         </details>
         <details>
           <summary>Do I need an account?</summary>
-          <p>No. Sulci works without an account, and your collection stays on your device. If you want sync, you can connect a compatible HTTPS server.</p>
+          <p>No. Sulci works without signing up for anything, and your collection stays on your device. To sync, turn on iCloud sync with your Apple Account, or connect a compatible HTTPS server.</p>
+        </details>
+        <details>
+          <summary>Do my cards sync between my iPhone, iPad and Mac?</summary>
+          <p>Yes, with iCloud sync. On each device, sign in to the same Apple Account, then go to Settings › Sync › Use iCloud and connect to the same collection. Your collection, review history and media are kept in your private iCloud database and count toward your iCloud storage. Apple Watch gets its cards from your iPhone.</p>
         </details>
         <details>
           <summary>Does the Mac version have a Sketchpad?</summary>
