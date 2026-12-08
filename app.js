@@ -1,4 +1,4 @@
-// Gyri website demos. No dependencies, no network, no storage.
+// Sulci website demos. No dependencies, no network, no storage.
 (() => {
   "use strict";
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -349,7 +349,7 @@
     load();
   }
 
-  // ---------- Themes: Gyri's own palette tokens ----------
+  // ---------- Themes: Sulci's own palette tokens ----------
   // [background, surface, elevated, text, text2, accent, accentSoft, onAccent, rule]
   const THEMES = {
     Minimal: { light: "FBFAF8 FFFFFF FDFDFC 1B1F28 636975 2653D8 E1E7FA FFFFFF D7D2C9", dark: "131211 201D19 2E2923 E6E9F2 9A9EA9 8EA9FF 2E3345 0E0F14 3B352F" },
