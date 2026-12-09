@@ -82,7 +82,10 @@
     <h3>Sulci for Mac</h3>
     <ul>
       <li>Open Browse in its own window, from Window › Browse Window. The Add Note window stays open between notes.</li>
-      <li>Find every command in the menu bar, including the Card menu while you review. Edit › Undo names the change it will undo.</li>
+      <li>Find every command in the menu bar, including the Card menu while you review and the Format menu while you edit a note. Edit › Undo names the change it will undo.</li>
+      <li>Settings opens in a window of its own (Sulci › Settings, or Command-Comma).</li>
+      <li>Switch between Decks, Browse, and Stats from the control at the top of the window. A note you’re editing keeps its changes when you switch.</li>
+      <li>Browse shows a sidebar of searches, decks, and tags, the notes table, and the selected note side by side. Drag the sidebar’s edge to make it wider or narrower.</li>
       <li>Use keyboard shortcuts, and change them in Settings › Keyboard Shortcuts. See the <a href="#keyboard-shortcuts">keyboard shortcuts list</a> below.</li>
       <li>Choose from Sulci’s color themes.</li>
       <li>See the heat map, Today, and Future Due beside your decks.</li>
@@ -175,6 +178,9 @@
           <tr><th scope="row">Switch Profile</th><td><kbd>Shift-Command-P</kbd></td></tr>
           <tr><th scope="row">Manage Templates</th><td><kbd>Shift-Command-N</kbd></td></tr>
           <tr><th scope="row">Browse Window (Mac)</th><td><kbd>Option-Command-B</kbd></td></tr>
+          <tr><th scope="row">Open the selected deck (Mac)</th><td><kbd>Return</kbd></td></tr>
+          <tr><th scope="row">Show or hide a deck’s subdecks (Mac)</th><td><kbd>Right Arrow</kbd>, <kbd>Left Arrow</kbd></td></tr>
+          <tr><th scope="row">Delete the selected deck (Mac, asks first)</th><td><kbd>Delete</kbd></td></tr>
         </tbody>
       </table>
     </div>
@@ -206,17 +212,48 @@
     </div>
     <div class="table-wrap">
       <table>
-        <caption>Browse and editing</caption>
+        <caption>Browse</caption>
         <thead><tr><th scope="col">Action</th><th scope="col">Keys</th></tr></thead>
         <tbody>
           <tr><th scope="row">Find</th><td><kbd>Command-F</kbd></td></tr>
-          <tr><th scope="row">Find and Replace</th><td><kbd>Option-Command-F</kbd></td></tr>
+          <tr><th scope="row">Find and Replace (fields or tags)</th><td><kbd>Option-Command-F</kbd></td></tr>
+          <tr><th scope="row">Previous Note, Next Note</th><td><kbd>Control-P</kbd>, <kbd>Control-N</kbd>, or <kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd> in the table</td></tr>
+          <tr><th scope="row">Open Note</th><td><kbd>Return</kbd>, or double-click</td></tr>
+          <tr><th scope="row">Open Note in New Window (Mac)</th><td><kbd>Command-O</kbd></td></tr>
+          <tr><th scope="row">Invert Selection</th><td><kbd>Option-Command-A</kbd></td></tr>
+          <tr><th scope="row">Add Note</th><td><kbd>Command-E</kbd></td></tr>
+          <tr><th scope="row">Toggle Mark</th><td><kbd>Command-K</kbd></td></tr>
+          <tr><th scope="row">Toggle Suspend</th><td><kbd>Command-J</kbd></td></tr>
+          <tr><th scope="row">Toggle Bury</th><td><kbd>Shift-Command-J</kbd></td></tr>
+          <tr><th scope="row">Tags</th><td><kbd>Shift-Command-A</kbd></td></tr>
+          <tr><th scope="row">Change Deck</th><td><kbd>Command-D</kbd></td></tr>
+          <tr><th scope="row">Change Note Type</th><td><kbd>Shift-Command-M</kbd></td></tr>
+          <tr><th scope="row">Set Due Date</th><td><kbd>Shift-Command-D</kbd></td></tr>
+          <tr><th scope="row">Reset to New</th><td><kbd>Option-Command-N</kbd></td></tr>
+          <tr><th scope="row">Card Info</th><td><kbd>Option-Command-I</kbd></td></tr>
+          <tr><th scope="row">Flags (red, orange, green, blue, pink, turquoise, purple)</th><td><kbd>Command-1</kbd> to <kbd>Command-7</kbd></td></tr>
           <tr><th scope="row">Create Filtered Deck</th><td><kbd>Command-G</kbd></td></tr>
           <tr><th scope="row">Delete Notes</th><td><kbd>Command-Delete</kbd></td></tr>
           <tr><th scope="row">Add or Save Note</th><td><kbd>Command-Return</kbd></td></tr>
+          <tr><th scope="row">Undo, Redo (suspend, flag, mark, bury, delete, reset)</th><td><kbd>Command-Z</kbd>, <kbd>Shift-Command-Z</kbd></td></tr>
         </tbody>
       </table>
     </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Note editor on the Mac (Format menu)</caption>
+        <thead><tr><th scope="col">Action</th><th scope="col">Keys</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cloze Deletion</th><td><kbd>Shift-Command-C</kbd></td></tr>
+          <tr><th scope="row">Cloze Deletion (Same Number)</th><td><kbd>Option-Shift-Command-C</kbd></td></tr>
+          <tr><th scope="row">Superscript</th><td><kbd>Shift-Command-=</kbd> (equals)</td></tr>
+          <tr><th scope="row">Subscript</th><td><kbd>Option-Command-=</kbd> (equals)</td></tr>
+          <tr><th scope="row">Remove Formatting</th><td><kbd>Command-R</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Format menu also has MathJax (inline, block, and chemistry), Insert Image, and Attach Audio. These work while a note field has focus.</p>
+    <p>On iPhone and iPad, touch and hold the cloze button in the formatting bar to choose New Cloze or Same Cloze.</p>
 
     <h2 id="icloud-sync">Sync your devices with iCloud</h2>
     <ol>
