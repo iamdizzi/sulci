@@ -49,6 +49,9 @@
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Links to a section stop below the sticky header, which is two rows tall on phones. */
+section[id] { scroll-margin-top: 4.5rem; }
+@media (max-width: 760px) { section[id] { scroll-margin-top: 6.5rem; } }
 
 body {
   margin: 0;

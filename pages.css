@@ -48,6 +48,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.25rem; font-weight: 750; text-decoration: none; }
 .brand img { display: block; }
 [aria-current="page"] { font-weight: 700; }
+/* Support page: quick links to the how-to sections. */
+.jump { gap: .5rem 1.25rem; margin: 1.25rem 0 .5rem; padding-block: .9rem; border-block: 1px solid var(--line); font-size: .95rem; }
 
 main { padding-block: clamp(2rem, 7vw, 4rem); }
 h1, h2 { line-height: 1.2; }
