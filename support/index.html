@@ -64,7 +64,7 @@
     <h3>Write on Card</h3>
     <ul>
       <li>On iPhone and iPad, write right on the card with the Sketchpad’s tools.</li>
-      <li>Use Tape to cover parts of the card. Tap a strip to peek under it.</li>
+      <li>Use Tape to cover parts of the card. Tap a strip to peek under it, or use Tape All Answers to cover cloze answers and image occlusion masks.</li>
       <li>Use Compare with Answer to lay your writing over the answer once it shows.</li>
       <li>Share a card with your writing on it.</li>
       <li>Shape snapping works here too.</li>
@@ -72,7 +72,7 @@
 
     <h3>Browse</h3>
     <ul>
-      <li>Search your notes and filter by deck or tag.</li>
+      <li>Search your notes and filter by deck or tag. Use Pin Note in a note’s actions to keep it in the Pinned list.</li>
       <li>Act on notes: mark, suspend, tag, change deck or note type, set a due date, reset to new, reposition, flag, or export. Sulci asks before changes that are hard to take back.</li>
       <li>Find and Replace text across notes, and Find Duplicates.</li>
       <li>Create a filtered deck from the current search.</li>
@@ -83,15 +83,16 @@
     <ul>
       <li>Open Browse in its own window, from Window › Browse Window. The Add Note window stays open between notes.</li>
       <li>Find every command in the menu bar, including the Card menu while you review and the Format menu while you edit a note. Edit › Undo names the change it will undo.</li>
-      <li>Settings opens in a window of its own (Sulci › Settings, or Command-Comma).</li>
+      <li>Open Settings from the Sulci menu or with Command–Comma. Help › Keyboard Shortcuts opens Settings over an active review.</li>
       <li>Switch between Decks, Browse, and Stats from the control at the top of the window. A note you’re editing keeps its changes when you switch.</li>
       <li>Browse shows a sidebar of searches, decks, and tags, the notes table, and the selected note side by side. Drag the sidebar’s edge to make it wider or narrower.</li>
       <li>Use keyboard shortcuts, and change them in Settings › Keyboard Shortcuts. See the <a href="#keyboard-shortcuts">keyboard shortcuts list</a> below.</li>
       <li>Choose from Sulci’s color themes.</li>
-      <li>See the heat map, Today, and Future Due beside your decks.</li>
+      <li>See the heat map, Today, and Future Due beside your decks. Open a deck to see its metrics and insights beside the study controls when the window is wide enough.</li>
+      <li>Open Stats and choose File › Save Statistics as PDF… once the reports finish loading.</li>
       <li>Drop a deck, backup, or note file on the window to import it.</li>
       <li>Right-click a backup to save a copy, show it in Finder, or delete it.</li>
-      <li>Sulci for Mac has no Sketchpad of its own. Your iPhone or iPad can be its Sketchpad. See <a href="#companion-pad">how to set up the companion pad</a>.</li>
+      <li>Use an iPhone or iPad as the Mac reviewer’s Sketchpad. Write on Card and Tape are available when reviewing directly on iPhone or iPad. See <a href="#companion-pad">how to set up the companion pad</a>.</li>
     </ul>
 
     <h3>iPad and Apple Pencil</h3>
@@ -106,7 +107,7 @@
     <h3>Companion pad</h3>
     <ul>
       <li>While you review on the Mac, your iPhone or iPad can show a full-screen Sketchpad with Show Answer, the rating buttons, and card actions.</li>
-      <li>Full screen gives the canvas the whole screen. The palette remembers where you put it.</li>
+      <li>Full screen gives the canvas the whole screen. The palette remembers where you put it. Tape is a Write on Card feature for standalone iPhone and iPad reviews.</li>
       <li>Each note starts on a clean page unless Keep drawing between cards is on.</li>
       <li>Your drawings stay on the iPhone or iPad.</li>
     </ul>
@@ -133,14 +134,14 @@
     <ul>
       <li>Import shared decks (<code>.apkg</code>), including their images and audio.</li>
       <li>Create a full backup with media, and restore a collection from a <code>.colpkg</code> backup.</li>
-      <li>Let Sulci make automatic daily or weekly backups of your collection and review history.</li>
+      <li>Sulci keeps automatic local backups of your collection and review history. You can also choose a folder for <a href="#external-backups">optional backups with media</a>.</li>
       <li>Export notes to a text file with their fields, tags, deck, and note type.</li>
       <li>Save a copy of any backup to another place.</li>
     </ul>
 
     <h3>Accessibility</h3>
     <ul>
-      <li>Sulci works with VoiceOver, Voice Control, and Switch Control. The drawing tools are one button, named Drawing Tools.</li>
+      <li>VoiceOver identifies review and drawing controls. On iPhone and iPad, the drawing tools have one button named Drawing Tools.</li>
       <li>VoiceOver can move, rotate, and delete text and images on the Sketchpad. It also says which shape a stroke snapped to, and whether a tape strip is covered.</li>
       <li>With Reduce Motion on, the palette fades instead of stretching.</li>
       <li>Turn on Increase Contrast in Settings › Theme &amp; Appearance.</li>
@@ -262,18 +263,30 @@
       <li>On each other device, go to Settings → Sync → Use iCloud and choose the same collection.</li>
     </ol>
     <p>When a device and iCloud both have cards, Sulci shows which copy it will keep and makes a backup before replacing anything. A profile stays paired with the first collection or server it syncs with. To sync a different one, add a profile in Settings → Profiles.</p>
+    <p>If collection sync finishes before images and audio, open the sync status and choose <strong>Retry Media Sync</strong> when it’s offered. It retries the media phase without starting another collection transfer.</p>
 
     <h2>Study on Apple Watch</h2>
-    <p>Open Sulci on your iPhone first, so your decks reach the Watch. Then open Sulci on the Watch and pick a deck. If an answer is waiting to be sent, keep your iPhone nearby and choose Retry Pending Answer.</p>
+    <p>Open Sulci on your iPhone first, so your decks reach the Watch. Then open Sulci on the Watch and pick a deck. If the Watch can’t get cards or submit an answer, open Sulci on the paired iPhone and use the retry action shown on the Watch.</p>
 
-    <h2>Import a deck</h2>
-    <p>On iPhone or iPad, go to Decks → Add → Import from Files and select your <code>.apkg</code> file. On the Mac, choose File › Import, or drop the file on the Sulci window. To use images and audio offline, choose a package that includes its media.</p>
+    <h2 id="import-deck">Move your cards from Anki</h2>
+    <p>In Anki, export an <code>.apkg</code> to move a deck or a <code>.colpkg</code> to move a whole collection. Include scheduling and review history to carry over your progress, and include media to carry over images and audio.</p>
+    <p>Choose Import a Deck on Sulci’s welcome screen, or import the <code>.apkg</code> from Decks. On Mac, choose File › Import or drop the package on the window. A deck import merges into the active profile. Review the import options, including whether to keep scheduling, review history and supported deck presets. Open Duplicates and Conflicts in the import result to see which notes matched or were skipped.</p>
+    <p>To move a deck back to Anki, choose Export Deck from its menu. Include scheduling and review history if you want the study progress, and include media to move images and audio. To bring a library from AnkiWeb, download it in Anki first and export a package there. Sulci syncs with iCloud or a compatible server.</p>
 
-    <h2>Restore a collection</h2>
-    <p>Go to Settings → Backups → Restore collection from Files (on the Mac, Restore collection from Finder) and select your <code>.colpkg</code> backup. Restore replaces the selected profile’s collection. Choose a new profile to keep your current collection available.</p>
+    <h2 id="external-backups">Keep a backup outside Sulci</h2>
+    <ol>
+      <li>In the profile you want to back up, open Settings → Backups → Backups Outside Sulci. Choose a folder outside Sulci, such as a folder in iCloud Drive.</li>
+      <li>Choose <strong>Back up with media now</strong> and check the <strong>Last verified copy</strong> date. To have Sulci do this at most once a day while the library is open and unlocked, enable <strong>Automatic external backups with media</strong>.</li>
+      <li>Before switching devices or uninstalling Sulci, confirm the file is available through your storage provider. Sulci verifies the saved copy. Your provider handles uploading it.</li>
+    </ol>
+    <p>Repeat for each profile you want to protect. External copies take up space until you remove them. <strong>Forget Backup Folder</strong> removes Sulci’s access and leaves existing copies there. If media is pending or sync needs a decision, use <strong>Create full backup with media</strong> and <strong>Save a Copy…</strong>. Backups include media already downloaded to this device, and manual backups and exports remain available after the trial.</p>
+
+    <h2 id="restore-collection">Restore a collection</h2>
+    <p>Choose <strong>Restore or Move a Collection</strong> on the welcome screen, or Settings → Backups → Restore collection from Files (Restore collection from Finder on Mac). Select the fully downloaded <code>.colpkg</code> and confirm the profile. Sulci makes a safety backup before replacing that profile’s collection. Choose a new profile if you want to keep your current library available.</p>
+    <p>Keep Sulci open while it restores, and allow free space for a temporary copy. Restore brings back the media included in the package. Reconnect sync separately, then check several cards, images and audio.</p>
 
     <h2 id="purchases">Free trial and purchases</h2>
-    <p>Sulci is free to download and free to try for 7 days. Starting the trial costs nothing and never turns into a charge. When the 7 days are over, studying, adding, editing and importing cards, and Stats, need a one-time purchase:</p>
+    <p>Sulci is currently in beta. The planned App Store release offers a free 7-day trial that never turns into a charge. After the trial, a one-time purchase unlocks studying, adding, editing and importing cards, Browse, Stats, and Settings:</p>
     <ul>
       <li><strong>Sulci Lifetime</strong> unlocks Sulci for good on your Apple Account.</li>
       <li><strong>Sulci Lifetime – Family</strong> unlocks it for you and the members of your Family Sharing group.</li>
