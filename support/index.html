@@ -57,7 +57,7 @@
       <li>Show, hide, and reorder tools in Customize Tools.</li>
       <li>Turn on Auto-minimize Tools to close the tools when you start drawing.</li>
       <li>On small screens, the tool row scrolls. On short screens, the tools fold down to fit.</li>
-      <li>With a keyboard, Escape closes one thing at a time: a popover, then the tools, then the review.</li>
+      <li>With a keyboard, Escape handles one step at a time. It dismisses tool options, ends text editing, folds the tools, finishes placement, or closes the review, depending on what is open.</li>
       <li>Find these options, plus Keep Sketchpad Open and Keep drawing between cards, in Settings › Sketchpad.</li>
     </ul>
 
@@ -101,7 +101,7 @@
       <li>Squeeze or double-tap the Pencil for its system action. A squeeze can open the tools right at the Pencil’s tip.</li>
       <li>Turn Apple Pencil Scribble on or off in Settings › Sketchpad.</li>
       <li>On larger screens, choose where the Sketchpad sits.</li>
-      <li>With a hardware keyboard, use the same keyboard shortcuts and Browse note commands as on the Mac. The formatting bar stays when you detach the keyboard.</li>
+      <li>Connect a hardware keyboard to use the shortcuts below. The formatting bar stays when you detach the keyboard.</li>
     </ul>
 
     <h3>Companion pad</h3>
@@ -123,12 +123,22 @@
 
     <h3>iCloud sync</h3>
     <ul>
-      <li>Keep your collection, review history, and media the same on your iPhone, iPad, and Mac.</li>
+      <li>Keep your collection and review history the same on your iPhone, iPad, and Mac. You can sync images and audio too.</li>
       <li>Your cards are kept in your private iCloud database, under your Apple Account. Sulci runs no server of its own.</li>
-      <li>Sync Automatically syncs when Sulci opens and when you come back after 10 minutes away. You can also sync by hand.</li>
-      <li>Turn on Sync Settings with iCloud to sync your display, reviewer, and keyboard preferences, saved pens, and saved searches.</li>
+      <li>With Sync Automatically on, Sulci syncs when it opens, when you leave with changes to send, and when you return after at least 10 minutes away. You can also sync by hand.</li>
+      <li>The first time you connect to iCloud, Sulci turns on Sync Settings with iCloud if you haven’t set it before. Use that switch in Settings › Sync to control whether supported preferences, saved pens, and saved searches follow you to devices on the same Apple Account.</li>
       <li>Prefer your own server? Connect a compatible HTTPS server instead.</li>
     </ul>
+
+    <h3 id="apple-shortcuts">Apple Shortcuts</h3>
+    <p>Find Sulci in the Shortcuts app on iPhone, iPad, or Mac.</p>
+    <ul>
+      <li><strong>Study a Deck</strong> opens the reviewer for the selected deck.</li>
+      <li><strong>Add a Card</strong> opens the Add Note editor. Save the note there when you’re ready.</li>
+      <li><strong>Open Sync</strong> opens Sulci’s sync screen for the active profile, where you can manage or start sync.</li>
+      <li><strong>Cards Due</strong> returns today’s due count for all decks or for a deck you choose.</li>
+    </ul>
+    <p>Deck shortcuts use the collection in your active profile. If Shortcuts says a deck is unavailable, switch to the profile that contains it. If the collection was replaced, select the deck again in Shortcuts.</p>
 
     <h3>Backups and import</h3>
     <ul>
@@ -163,7 +173,7 @@
     <p>Each settings screen lists what the devices need to link. To stop, turn off either setting.</p>
 
     <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
-    <p>These are the default keys on the Mac and on an iPad or iPhone with a keyboard. Change them in Settings › Keyboard Shortcuts, or open that page from Help › Keyboard Shortcuts on the Mac. Keys without Command, Option, or Control pause while you’re typing.</p>
+    <p>These are default keys for Mac and for iPad or iPhone with a hardware keyboard, with platform-specific commands marked. Settings › Keyboard Shortcuts shows the commands you can change. On the Mac, Help › Keyboard Shortcuts opens that page. While you’re typing, unmodified and Shift-only commands pause, and Undo and Redo apply to your text. If you’ve mapped a reviewer key in Settings › Reviewer Controls, that mapping takes priority while Enable controller in reviewer is on.</p>
     <div class="table-wrap">
       <table>
         <caption>Main window</caption>
@@ -174,11 +184,13 @@
           <tr><th scope="row">Browse</th><td><kbd>B</kbd></td></tr>
           <tr><th scope="row">Stats</th><td><kbd>T</kbd></td></tr>
           <tr><th scope="row">Study Deck</th><td><kbd>/</kbd></td></tr>
+          <tr><th scope="row">Sync</th><td><kbd>Y</kbd></td></tr>
           <tr><th scope="row">Settings</th><td><kbd>Command-Comma</kbd></td></tr>
           <tr><th scope="row">Import</th><td><kbd>Shift-Command-I</kbd></td></tr>
           <tr><th scope="row">Switch Profile</th><td><kbd>Shift-Command-P</kbd></td></tr>
           <tr><th scope="row">Manage Templates</th><td><kbd>Shift-Command-N</kbd></td></tr>
           <tr><th scope="row">Browse Window (Mac)</th><td><kbd>Option-Command-B</kbd></td></tr>
+          <tr><th scope="row">Show or Hide Sidebar (Mac)</th><td><kbd>Control-Command-S</kbd></td></tr>
           <tr><th scope="row">Open the selected deck (Mac)</th><td><kbd>Return</kbd></td></tr>
           <tr><th scope="row">Show or hide a deck’s subdecks (Mac)</th><td><kbd>Right Arrow</kbd>, <kbd>Left Arrow</kbd></td></tr>
           <tr><th scope="row">Delete the selected deck (Mac, asks first)</th><td><kbd>Delete</kbd></td></tr>
@@ -194,7 +206,7 @@
           <tr><th scope="row">Again, Hard, Good, Easy</th><td><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd></td></tr>
           <tr><th scope="row">Undo</th><td><kbd>Command-Z</kbd></td></tr>
           <tr><th scope="row">Redo</th><td><kbd>Shift-Command-Z</kbd></td></tr>
-          <tr><th scope="row">Replay Audio</th><td><kbd>R</kbd></td></tr>
+          <tr><th scope="row">Replay Audio</th><td><kbd>R</kbd>, or <kbd>F5</kbd> on Mac</td></tr>
           <tr><th scope="row">Speak Card</th><td><kbd>T</kbd></td></tr>
           <tr><th scope="row">Edit Note</th><td><kbd>E</kbd></td></tr>
           <tr><th scope="row">Card Info</th><td><kbd>I</kbd></td></tr>
@@ -208,6 +220,7 @@
           <tr><th scope="row">Flags (red, orange, green, blue, pink, turquoise, purple)</th><td><kbd>Command-1</kbd> to <kbd>Command-7</kbd></td></tr>
           <tr><th scope="row">Set Due Date</th><td><kbd>Shift-Command-D</kbd></td></tr>
           <tr><th scope="row">Forget Card</th><td><kbd>Option-Command-N</kbd></td></tr>
+          <tr><th scope="row">Back to Deck</th><td><kbd>S</kbd></td></tr>
         </tbody>
       </table>
     </div>
@@ -218,9 +231,10 @@
         <tbody>
           <tr><th scope="row">Find</th><td><kbd>Command-F</kbd></td></tr>
           <tr><th scope="row">Find and Replace (fields or tags)</th><td><kbd>Option-Command-F</kbd></td></tr>
-          <tr><th scope="row">Previous Note, Next Note</th><td><kbd>Control-P</kbd>, <kbd>Control-N</kbd>, or <kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd> in the table</td></tr>
-          <tr><th scope="row">Open Note</th><td><kbd>Return</kbd>, or double-click</td></tr>
-          <tr><th scope="row">Open Note in New Window (Mac)</th><td><kbd>Command-O</kbd></td></tr>
+          <tr><th scope="row">Previous Note, Next Note</th><td><kbd>Control-P</kbd>, <kbd>Control-N</kbd></td></tr>
+          <tr><th scope="row">Move the selection in the Browse table (Mac)</th><td><kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd></td></tr>
+          <tr><th scope="row">Open the selected note in Browse (Mac)</th><td><kbd>Return</kbd></td></tr>
+          <tr><th scope="row">Open Note in New Window (Mac)</th><td><kbd>Control-Command-O</kbd>, or double-click a row</td></tr>
           <tr><th scope="row">Invert Selection</th><td><kbd>Option-Command-A</kbd></td></tr>
           <tr><th scope="row">Add Note</th><td><kbd>Command-E</kbd></td></tr>
           <tr><th scope="row">Toggle Mark</th><td><kbd>Command-K</kbd></td></tr>
@@ -234,26 +248,27 @@
           <tr><th scope="row">Card Info</th><td><kbd>Option-Command-I</kbd></td></tr>
           <tr><th scope="row">Flags (red, orange, green, blue, pink, turquoise, purple)</th><td><kbd>Command-1</kbd> to <kbd>Command-7</kbd></td></tr>
           <tr><th scope="row">Create Filtered Deck</th><td><kbd>Command-G</kbd></td></tr>
+          <tr><th scope="row">Export Notes</th><td><kbd>Shift-Command-E</kbd></td></tr>
           <tr><th scope="row">Delete Notes</th><td><kbd>Command-Delete</kbd></td></tr>
-          <tr><th scope="row">Add or Save Note</th><td><kbd>Command-Return</kbd></td></tr>
           <tr><th scope="row">Undo, Redo (suspend, flag, mark, bury, delete, reset)</th><td><kbd>Command-Z</kbd>, <kbd>Shift-Command-Z</kbd></td></tr>
         </tbody>
       </table>
     </div>
     <div class="table-wrap">
       <table>
-        <caption>Note editor on the Mac (Format menu)</caption>
+        <caption>Note editor</caption>
         <thead><tr><th scope="col">Action</th><th scope="col">Keys</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Cloze Deletion</th><td><kbd>Shift-Command-C</kbd></td></tr>
-          <tr><th scope="row">Cloze Deletion (Same Number)</th><td><kbd>Option-Shift-Command-C</kbd></td></tr>
-          <tr><th scope="row">Superscript</th><td><kbd>Shift-Command-=</kbd> (equals)</td></tr>
-          <tr><th scope="row">Subscript</th><td><kbd>Option-Command-=</kbd> (equals)</td></tr>
-          <tr><th scope="row">Remove Formatting</th><td><kbd>Command-R</kbd></td></tr>
+          <tr><th scope="row">Add or Save Note</th><td><kbd>Command-Return</kbd></td></tr>
+          <tr><th scope="row">Cloze Deletion (Mac)</th><td><kbd>Shift-Command-C</kbd></td></tr>
+          <tr><th scope="row">Cloze Deletion (Same Number, Mac)</th><td><kbd>Option-Shift-Command-C</kbd></td></tr>
+          <tr><th scope="row">Superscript (Mac)</th><td><kbd>Shift-Command-=</kbd> (equals)</td></tr>
+          <tr><th scope="row">Subscript (Mac)</th><td><kbd>Option-Command-=</kbd> (equals)</td></tr>
+          <tr><th scope="row">Remove Formatting (Mac)</th><td><kbd>Command-R</kbd></td></tr>
         </tbody>
       </table>
     </div>
-    <p>The Format menu also has MathJax (inline, block, and chemistry), Insert Image, and Attach Audio. These work while a note field has focus.</p>
+    <p>On Mac, the Format menu also has MathJax (inline, block, and chemistry), Insert Image, and Attach Audio. The Format commands work while a formatted note field has focus.</p>
     <p>On iPhone and iPad, touch and hold the cloze button in the formatting bar to choose New Cloze or Same Cloze.</p>
 
     <h2 id="icloud-sync">Sync your devices with iCloud</h2>
@@ -263,6 +278,7 @@
       <li>On each other device, go to Settings → Sync → Use iCloud and choose the same collection.</li>
     </ol>
     <p>When a device and iCloud both have cards, Sulci shows which copy it will keep and makes a backup before replacing anything. A profile stays paired with the first collection or server it syncs with. To sync a different one, add a profile in Settings → Profiles.</p>
+    <p>In Settings › Sync, use Sync Audio and Images Too to choose whether to sync media. You can also control media sync on Low Data Mode and on cellular (iPhone or iPad) or Personal Hotspot (Mac).</p>
     <p>If collection sync finishes before images and audio, open the sync status and choose <strong>Retry Media Sync</strong> when it’s offered. It retries the media phase without starting another collection transfer.</p>
 
     <h2>Study on Apple Watch</h2>
@@ -295,7 +311,7 @@
     <p>Bought Sulci before, or on another device? Choose Restore Purchases on the purchase screen or in Settings. To ask for a refund, use Apple’s <a href="https://reportaproblem.apple.com">Report a Problem</a> page.</p>
 
     <h2>Report a problem</h2>
-    <p>If something went wrong, include your Sulci version, device model, operating-system version, and the steps you took. You can find the Sulci version under Settings → About Sulci. Share only the details needed to understand the issue. Keep passwords, sync credentials, and private study material out of your message.</p>
+    <p>If something went wrong, include your Sulci version, device model, operating-system version, and the steps you took. You can find the Sulci version under Settings → About Sulci or use Privacy &amp; Support → Report a Problem there. Share only the details needed to understand the issue. Keep passwords, sync credentials, and private study material out of your message.</p>
     <p>For privacy questions or requests, use the same address. Read the <a href="../privacy/">Sulci Privacy Policy</a>.</p>
   </main>
 </body>
