@@ -52,7 +52,7 @@
             <span class="step" data-step="reveal">Reveal<span class="stop">.</span></span>
             <span class="step" data-step="remember">Remember<span class="stop">.</span></span>
           </h1>
-          <p class="lede">Sulci is the flashcard app for people who think with a pen. Work out answers by hand on iPhone or iPad, then review there, on Mac, or on Apple Watch. Schedule your cards with FSRS or SM-2.</p>
+          <p class="lede"><strong>Study your way.</strong> Write answers by hand on iPhone or iPad, review with a keyboard or game controller, listen hands-free, or study on Mac and Apple Watch. Schedule your cards with FSRS or SM-2.</p>
           <div class="cta-row">
             <a class="button" href="https://testflight.apple.com/join/TdMVuyy3">Join the free beta</a>
             <a class="text-link" href="#files">See which Anki files it opens</a>
@@ -187,13 +187,15 @@
           <button class="button button-soft" id="tape-reset">Lay the tape again</button>
         </div>
         <div>
-          <h2 id="tape-title">Write on the card. Then tape over it.</h2>
-          <p class="section-lede">On iPhone and iPad, Write on Card puts ink right on the card. Cover part of the card with tape, or use Tape All Answers on cloze and image occlusion cards. Tap a strip to peek underneath.</p>
+          <p class="eyebrow">Write</p>
+          <h2 id="tape-title">Tape over the answer. Write on the tape.</h2>
+          <p class="section-lede">On iPhone and iPad, Write on Card lets you lay tape over part of a card and write your answer right on the strip. Then reveal and compare: peel the tape back, show the answer, and Compare with Answer lays your writing over it.</p>
           <ul class="ticks">
-            <li>Compare with Answer lays your writing over the answer once it shows.</li>
+            <li>On cloze and image occlusion cards, Tape All Answers lays a strip over every answer and mask.</li>
+            <li>Tap a strip to peek. A peeled strip keeps what you wrote on it.</li>
             <li>Share a card with your writing on it.</li>
             <li>Hold still at the end of a stroke to snap it into a clean shape.</li>
-            <li>On iPhone and iPad, with your finger or Apple Pencil.</li>
+            <li>With your finger or Apple Pencil.</li>
           </ul>
         </div>
       </div>
@@ -225,8 +227,9 @@
     <section class="section" aria-labelledby="mac-title">
       <div class="wrap">
         <div class="section-head">
+          <p class="eyebrow">Reveal</p>
           <h2 id="mac-title">Review on your Mac. Write on your iPad.</h2>
-          <p class="section-lede">Link your iPhone or iPad to use it as the Mac’s Sketchpad. The companion Sketchpad has its own canvas. Write on Card and Tape are limited to standalone iPhone and iPad reviews. Write on the tablet below, tap Show Answer, and watch the Mac follow.</p>
+          <p class="section-lede">Link your iPhone or iPad and it becomes the Sketchpad for Sulci for Mac, with its own canvas. Write on Card and Tape stay on iPhone and iPad, for reviews you do there. Write on the tablet below, tap Show Answer, and watch the Mac follow.</p>
         </div>
         <div class="desk" id="desk-demo">
           <div class="laptop" role="group" aria-label="Sulci for Mac">
@@ -299,7 +302,7 @@
           <h2 id="watch-title">Two minutes in line is a review.</h2>
           <p class="section-lede">Study your decks on Apple Watch and rate each card with a tap. Your iPhone sends the cards, and the Watch sends back your ratings.</p>
           <ul class="ticks">
-            <li>No iPhone nearby? The Watch keeps your answers and sends them when it can.</li>
+            <li>If your iPhone goes out of reach mid-card, the Watch saves your answer to that card and sends it when your iPhone is back.</li>
             <li>Flag, suspend, bury, set a due date, undo or have the card spoken, right from your wrist.</li>
             <li>Watch Remote turns the Watch into a clicker for a review on your iPhone.</li>
           </ul>
@@ -307,8 +310,25 @@
       </div>
     </section>
 
+    <!-- Remember: the motto's third step, the scheduling itself. -->
+    <section class="section" id="remember" aria-labelledby="remember-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Remember</p>
+          <h2 id="remember-title">Each card comes back right before you’d forget it.</h2>
+          <p class="section-lede">Rate each card Again, Hard, Good or Easy. FSRS, or classic SM-2 if you prefer, plans the next review, so you only study what’s due.</p>
+        </div>
+        <ul class="ticks">
+          <li>Each answer button can show when the card comes back.</li>
+          <li>Follow a heat map, streaks and Future Due in Stats.</li>
+          <li>Custom Study and filtered decks give you extra practice before a test.</li>
+          <li>Bring your review history from Anki, and take it back again.</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- iCloud sync: claims checked against ICloudSync, SyncSettingsView and the privacy policy. -->
-    <section class="section" id="sync" aria-labelledby="sync-title">
+    <section class="section section-tint" id="sync" aria-labelledby="sync-title">
       <div class="wrap split">
         <div>
           <h2 id="sync-title">Start on the train. Finish at your desk.</h2>
@@ -325,18 +345,18 @@
     </section>
 
     <!-- Everything else: grouped lists, not a card grid. -->
-    <section class="section section-tint" aria-labelledby="more-title">
+    <section class="section" aria-labelledby="more-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="more-title">And everything you’d look for in a serious flashcard app.</h2>
         </div>
         <div class="feature-groups">
           <section aria-labelledby="g-review"><h3 id="g-review">Review</h3>
-            <ul><li>FSRS or SM-2 scheduling, with answer buttons that can show when the card returns</li><li>Undo and Redo your last answers</li><li>Choose which buttons sit on the review bar</li><li>Speak Card in the voice and language you pick</li><li>Custom Study for extra new cards, forgotten cards or review ahead</li></ul></section>
+            <ul><li>FSRS or SM-2 scheduling, with answer buttons that can show when the card returns</li><li>Undo and Redo your last answers</li><li>Choose which buttons sit on the review bar</li><li>Speak Card in the voice and language you pick</li><li>Hands-Free Review reads each card aloud, and Voice Control can reveal and grade</li><li>Custom Study for extra new cards, forgotten cards or review ahead</li></ul></section>
           <section aria-labelledby="g-make"><h3 id="g-make">Make cards</h3>
-            <ul><li>Rich-text and cloze notes</li><li>Import CSV and TSV with field mapping</li><li>Find and Replace across notes</li><li>Find Duplicates</li><li>A filtered deck from any search</li></ul></section>
+            <ul><li>Rich-text, cloze and image occlusion notes</li><li>Photos, camera and Scan Text in the editor on iPhone and iPad</li><li>Save a Card from Siri and Shortcuts</li><li>Import CSV and TSV with field mapping</li><li>Find and Replace across notes</li><li>Find Duplicates</li><li>A filtered deck from any search</li></ul></section>
           <section aria-labelledby="g-habit"><h3 id="g-habit">Build the habit</h3>
-            <ul><li>A heat map, streaks and Future Due in Stats, with PDF export</li><li>Due Cards and Word Spotlight widgets on supported devices</li><li>Lockdown: pause the apps you choose with Screen Time until you meet your study goal</li><li>Follow your goal in a Live Activity</li></ul></section>
+            <ul><li>A heat map, streaks and Future Due in Stats, with PDF export</li><li>Due Cards and Word Spotlight widgets on supported devices</li><li>A Due Cards complication for your Apple Watch face</li><li>Find your decks in Spotlight</li><li>Lockdown: pause the apps you choose with Screen Time until you meet your study goal</li><li>Follow your goal in a Live Activity</li></ul></section>
           <section aria-labelledby="g-input"><h3 id="g-input">Study your way</h3>
             <ul><li><a href="support/#keyboard-shortcuts">Hardware keyboard shortcuts</a> on iPhone, iPad and Mac</li><li><a href="support/#apple-shortcuts">Apple Shortcuts actions</a> for studying, adding cards, opening sync and checking what’s due</li><li>Swipe gestures</li><li>Bluetooth game controllers</li><li>Apple Pencil and Scribble</li><li>Apple Watch as a remote</li></ul></section>
           <section aria-labelledby="g-access"><h3 id="g-access">For everyone</h3>
@@ -348,7 +368,7 @@
     </section>
 
     <!-- Themes: the picker reskins this page. -->
-    <section class="section" aria-labelledby="theme-title">
+    <section class="section section-tint" aria-labelledby="theme-title">
       <div class="wrap split">
         <div>
           <h2 id="theme-title">Nine themes. Try them on this page.</h2>
@@ -372,7 +392,7 @@
     </section>
 
     <!-- Pricing -->
-    <section class="section section-tint" id="pricing" aria-labelledby="pricing-title">
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="pricing-title">Planned App Store pricing</h2>
@@ -404,7 +424,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
+    <section class="section section-tint" id="faq" aria-labelledby="faq-title">
       <div class="wrap narrow">
         <h2 id="faq-title">Questions</h2>
         <details>
@@ -466,7 +486,7 @@
         <a href="privacy/">Privacy Policy</a>
         <a href="mailto:support@sulci.app">support@sulci.app</a>
       </nav>
-      <p class="fine">This site sets no cookies and loads nothing from other sites. Apple, Apple Watch, iPhone, iPad, Mac and Apple Pencil are trademarks of Apple Inc. Anki is a trademark of its owner. Sulci is independent and isn’t affiliated with, endorsed by or sponsored by Anki or its developers.</p>
+      <p class="fine">This site sets no cookies and loads nothing from other sites. Apple, Apple Watch, Apple Pencil, iCloud, iPad, iPhone, Mac, Siri and Spotlight are trademarks of Apple Inc. Anki is a trademark of its owner. Sulci is independent and isn’t affiliated with, endorsed by or sponsored by Anki or its developers.</p>
     </div>
   </footer>
 

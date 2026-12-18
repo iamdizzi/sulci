@@ -1,0 +1,7 @@
+# Repository and build files that must never be served as part of the site.
+.git
+.gitignore
+.assetsignore
+.wrangler
+wrangler.jsonc
+node_modules
