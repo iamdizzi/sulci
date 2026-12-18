@@ -1,0 +1,15 @@
+// Cloudflare Workers Builds config for sulci.app. Matches the settings the build
+// auto-detected for production (static site served from the repo root), plus an
+// empty "previews" block, which `npx wrangler preview` needs for pull request builds.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sulci",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
