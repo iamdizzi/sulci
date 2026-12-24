@@ -27,6 +27,8 @@
       new ResizeObserver(() => this.resize()).observe(canvas);
       canvas.addEventListener("pointerdown", (e) => this.down(e));
       canvas.addEventListener("pointermove", (e) => this.move(e));
+      canvas.addEventListener("click", () => this.setWriting(true));
+      document.addEventListener("pointerdown", (e) => { if (!canvas.closest(".card-app, .tablet").contains(e.target)) this.setWriting(false); });
       ["pointerup", "pointercancel", "pointerleave"].forEach((t) => canvas.addEventListener(t, () => this.up()));
     }
     resize() {
@@ -41,9 +43,15 @@
       const r = this.canvas.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     }
+    // With a finger, the page scrolls until the pad is tapped; then it writes
+    // until you touch somewhere else. A mouse or Apple Pencil writes at once.
+    setWriting(on) { this.canvas.classList.toggle("is-writing", on); }
     down(e) {
       if (e.button !== undefined && e.button > 0) return;
+      if (e.pointerType === "touch" && !this.canvas.classList.contains("is-writing")) return;
+      this.setWriting(true);
       e.preventDefault();
+      if (this.canvas.tabIndex >= 0) this.canvas.focus({ preventScroll: true });
       this.canvas.setPointerCapture?.(e.pointerId);
       if (!this.strokes.length && this.onFirstStroke) this.onFirstStroke();
       this.current = { tool: this.tool, points: [this.point(e)] };
@@ -150,9 +158,9 @@
 
   // ---------- Hero: a three-card review ----------
   const HERO_CARDS = [
-    { prompt: 'Simplify: <span class="math">x</span>³ · <span class="math">x</span>⁴', answer: '<span class="math">x</span>⁷', note: "Add the exponents: 3 + 4 = 7.", when: ["1m", "6m", "10m", "4d"], counts: [1, 1, 1] },
-    { prompt: "Slope between (1, 2) and (3, 8)", answer: "3", note: "(8 − 2) ÷ (3 − 1) = 6 ÷ 2", when: ["1m", "8m", "1d", "3d"], counts: [0, 1, 1] },
-    { prompt: "Area of a circle with radius 3", answer: "9π ≈ 28.27", note: "A = πr² = π × 3²", when: ["10m", "1d", "3d", "8d"], counts: [0, 0, 1] },
+    { prompt: "Write “mountain” in Japanese", answer: '<span lang="ja">山</span>', note: "やま, yama", when: ["1m", "6m", "10m", "4d"], counts: [1, 1, 1] },
+    { prompt: 'Simplify: <span class="math">x</span>³ · <span class="math">x</span>⁴', answer: '<span class="math">x</span>⁷', note: "Add the exponents: 3 + 4 = 7.", when: ["1m", "8m", "1d", "3d"], counts: [0, 1, 1] },
+    { prompt: "Normal resting heart rate for an adult?", answer: "60 to 100", note: "beats per minute", when: ["10m", "1d", "3d", "8d"], counts: [0, 0, 1] },
   ];
   const RATE_NAMES = ["Again", "Hard", "Good", "Easy"];
   const LONG = { m: "minute", d: "day" };
@@ -168,7 +176,7 @@
       live: $("#hero-live"), toast: $("#hero-toast"), canvas: $("#hero-canvas"),
     };
     const steps = $$(".steps .step");
-    let index = 0, revealed = false, toastTimer;
+    let index = 0, revealed = false, busy = false, first = true, toastTimer;
 
     const toast = (text) => {
       el.toast.textContent = text;
@@ -194,7 +202,13 @@
     const load = () => {
       const card = HERO_CARDS[index];
       revealed = false;
+      busy = false;
+      $(".palette", root).hidden = false;
+      el.counts.hidden = false;
+      if (!first) el.live.textContent = `Card ${index + 1} of ${HERO_CARDS.length}.`;
       el.prompt.innerHTML = card.prompt;
+      if (!first) el.live.textContent += ` ${el.prompt.textContent}`;
+      first = false;
       el.main.innerHTML = card.answer;
       el.note.textContent = card.note;
       el.answer.hidden = true;
@@ -211,7 +225,7 @@
       setStep("write");
     };
     const reveal = () => {
-      if (revealed || !el.done.hidden) return;
+      if (busy || revealed || !el.done.hidden) return;
       revealed = true;
       el.answer.hidden = false;
       el.show.hidden = true;
@@ -225,6 +239,7 @@
     const rate = (r) => {
       if (!revealed) return;
       revealed = false;
+      busy = true;
       const when = HERO_CARDS[index].when[r];
       setStep("remember");
       toast(`${RATE_NAMES[r]}. See you in ${spell(when)}.`);
@@ -237,6 +252,8 @@
           el.answer.hidden = true;
           el.prompt.textContent = "";
           pad.clear();
+          $(".palette", root).hidden = true;
+          el.counts.hidden = true;
           el.done.hidden = false;
           $("#hero-again").focus({ preventScroll: true });
         }
@@ -247,7 +264,7 @@
     $$(".rate", el.ratings).forEach((b) => b.addEventListener("click", () => rate(+b.dataset.rate)));
     $("#hero-again").addEventListener("click", () => { index = 0; load(); el.canvas.focus({ preventScroll: true }); });
     $("#hero-undo").addEventListener("click", () => pad.undo());
-    $("#hero-clear").addEventListener("click", () => pad.clear());
+    $("#hero-clear").addEventListener("click", () => { pad.clear(); el.hint.classList.remove("is-gone"); });
     $$(".tool", root).forEach((b) => b.addEventListener("click", () => {
       $$(".tool", root).forEach((o) => { o.classList.toggle("is-active", o === b); o.setAttribute("aria-pressed", String(o === b)); });
       pad.setTool(b.dataset.tool);
@@ -261,18 +278,69 @@
     load();
   }
 
+  // ---------- Create from Source: approve or leave out three prepared drafts ----------
+  function source() {
+    const root = $("#source-demo");
+    if (!root) return;
+    const add = $("#source-add"), live = $("#source-live"), drafts = $$(".draft", root);
+    const WORDS = { ready: "Ready to approve", approved: "Approved", excluded: "Excluded" };
+    const cards = (n) => `${n} ${n === 1 ? "card" : "cards"}`;
+    let added = false;
+    const passage = (d) => $(`[data-from="${d.dataset.draft}"]`, root);
+    const sync = () => {
+      const n = drafts.filter((d) => d.dataset.state === "approved").length;
+      add.disabled = !added && n === 0;
+      add.textContent = added ? "Start over" : n ? `Add ${cards(n)}` : "Approve a card to add it";
+    };
+    const set = (d, state) => {
+      d.dataset.state = state;
+      $("[data-status]", d).textContent = WORDS[state];
+      passage(d).dataset.state = state;
+      $("[data-act='approve']", d).setAttribute("aria-pressed", String(state === "approved"));
+      $("[data-act='exclude']", d).setAttribute("aria-pressed", String(state === "excluded"));
+    };
+    drafts.forEach((d) => {
+      set(d, "ready");
+      // Show which sentence a draft came from.
+      const point = (on) => passage(d).classList.toggle("is-source", on);
+      d.addEventListener("pointerenter", () => point(true));
+      d.addEventListener("pointerleave", () => point(false));
+      d.addEventListener("focusin", () => point(true));
+      d.addEventListener("focusout", () => point(false));
+      $$("button", d).forEach((b) => b.addEventListener("click", () => {
+        const want = b.dataset.act === "approve" ? "approved" : "excluded";
+        set(d, d.dataset.state === want ? "ready" : want);
+        sync();
+        const n = drafts.filter((x) => x.dataset.state === "approved").length;
+        live.textContent = `${WORDS[d.dataset.state]}: ${$(".draft-front", d).textContent} ${n} of 3 approved.`;
+      }));
+    });
+    add.addEventListener("click", () => {
+      if (added) {
+        added = false;
+        drafts.forEach((d) => { d.hidden = false; set(d, "ready"); });
+        live.textContent = "Three drafts to check.";
+      } else {
+        const n = drafts.filter((d) => d.dataset.state === "approved").length;
+        added = true;
+        drafts.forEach((d) => { d.hidden = d.dataset.state !== "approved"; $("[data-status]", d).textContent = "Added to Biology"; });
+        live.textContent = `${cards(n)} added to Biology. The other drafts were not added.`;
+      }
+      root.classList.toggle("is-added", added);
+      sync();
+      $(".drafts", root).scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+      if (!added) $("[data-act='approve']", drafts[0]).focus({ preventScroll: true });
+    });
+    sync();
+  }
+
   // ---------- Tape ----------
   function tape() {
     const root = $("#tape-demo");
     if (!root) return;
     const strips = $$(".tape", root);
-    const label = (b) => `${b.dataset.label}, ${b.getAttribute("aria-pressed") === "true" ? "showing. Tap to cover" : "covered. Tap to peek"}`;
     // A covered answer is hidden from screen readers too, so the peek works the same way for everyone.
-    const sync = (b) => {
-      const dd = b.parentElement.querySelector("dd");
-      dd.setAttribute("aria-hidden", String(b.getAttribute("aria-pressed") !== "true"));
-      b.setAttribute("aria-label", label(b));
-    };
+    const sync = (b) => b.previousElementSibling.setAttribute("aria-hidden", String(b.getAttribute("aria-pressed") !== "true"));
     strips.forEach((b) => {
       sync(b);
       b.addEventListener("click", () => {
@@ -318,7 +386,7 @@
       status.textContent = `${RATE_NAMES[+b.dataset.rate]}. Next card…`;
       live.textContent = `Rated ${RATE_NAMES[+b.dataset.rate]} from the iPad.`;
       ratings.hidden = true;
-      setTimeout(() => { i = (i + 1) % DESK_CARDS.length; load(); show.focus({ preventScroll: true }); }, reduceMotion.matches ? 300 : 800);
+      setTimeout(() => { i = (i + 1) % DESK_CARDS.length; load(); live.textContent = `Next card: ${DESK_CARDS[i].prompt}`; show.focus({ preventScroll: true }); }, reduceMotion.matches ? 300 : 800);
     }));
     window.sulciRepaint = [...(window.sulciRepaint || []), () => pad.redraw()];
     load();
@@ -334,17 +402,19 @@
     const root = $("#watch-demo");
     if (!root) return;
     const prompt = $("#watch-prompt"), answer = $("#watch-answer"), show = $("#watch-show"), rates = $("#watch-rates"), live = $("#watch-live");
-    let i = 0;
+    let i = 0, rated = -1000;
     const load = () => { prompt.textContent = WATCH_CARDS[i].prompt; answer.hidden = true; rates.hidden = true; show.hidden = false; };
     show.addEventListener("click", () => {
+      if (performance.now() - rated < 300) return; // the second half of a double tap
       answer.textContent = WATCH_CARDS[i].answer;
       answer.hidden = false; show.hidden = true; rates.hidden = false;
       live.textContent = `Answer: ${WATCH_CARDS[i].answer}`;
       $("[data-rate='2']", rates).focus({ preventScroll: true });
     });
     $$("button", rates).forEach((b) => b.addEventListener("click", () => {
-      live.textContent = `Rated ${RATE_NAMES[+b.dataset.rate]}. Next card.`;
-      i = (i + 1) % WATCH_CARDS.length; load(); show.focus({ preventScroll: true });
+      i = (i + 1) % WATCH_CARDS.length; load();
+      rated = performance.now();
+      live.textContent = `Rated ${RATE_NAMES[+b.dataset.rate]}. Next card: ${WATCH_CARDS[i].prompt}`; show.focus({ preventScroll: true });
     }));
     load();
   }
@@ -364,7 +434,7 @@
   };
   const SLOTS = ["--bg", "--surface", "--elevated", "--text", "--text-2", "--accent", "--accent-soft", "--on-accent", "--rule"];
   const RATING = {
-    light: { "--again": "#C62828", "--hard": "#A14A00", "--good": "#2E7D32", "--easy": "#1565C0", "--new": "#1A5FB4", "--learn": "#9C4C00", "--review": "#2A6B2E" },
+    light: { "--again": "#C62828", "--hard": "#A14A00", "--good": "#1F6B26", "--easy": "#1565C0", "--new": "#1A5FB4", "--learn": "#9C4C00", "--review": "#2A6B2E" },
     dark: { "--again": "#FF8A80", "--hard": "#FFB566", "--good": "#81C995", "--easy": "#7EB6FF", "--new": "#7EB2FF", "--learn": "#FFB566", "--review": "#86D68F" },
   };
 
@@ -385,6 +455,7 @@
       root.style.setProperty("--shadow", scheme === "light"
         ? "0 1px 2px rgba(27,31,40,.06), 0 12px 32px -12px rgba(27,31,40,.18)"
         : "0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7)");
+      root.style.setProperty("--tint", mode === "black" ? "#000000" : "");
       root.style.colorScheme = scheme;
       $$("meta[name='theme-color']").forEach((m) => m.setAttribute("content", values[0]));
       $$(".swatch", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
@@ -408,5 +479,13 @@
     apply();
   }
 
-  steady(() => { themes(); hero(); tape(); desk(); watch(); });
+  // A link to a question opens it.
+  function openTarget() {
+    const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
+  }
+  addEventListener("hashchange", openTarget);
+  openTarget();
+
+  steady(() => { themes(); hero(); source(); tape(); desk(); watch(); });
 })();
