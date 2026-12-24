@@ -261,6 +261,59 @@
     load();
   }
 
+  // ---------- Create from Source: approve or leave out three prepared drafts ----------
+  function source() {
+    const root = $("#source-demo");
+    if (!root) return;
+    const add = $("#source-add"), live = $("#source-live"), drafts = $$(".draft", root);
+    const WORDS = { ready: "Ready to approve", approved: "Approved", excluded: "Excluded" };
+    const cards = (n) => `${n} ${n === 1 ? "card" : "cards"}`;
+    let added = false;
+    const passage = (d) => $(`[data-from="${d.dataset.draft}"]`, root);
+    const sync = () => {
+      const n = drafts.filter((d) => d.dataset.state === "approved").length;
+      add.disabled = !added && n === 0;
+      add.textContent = added ? "Start over" : n ? `Add ${cards(n)}` : "Approve a card to add it";
+    };
+    const set = (d, state) => {
+      d.dataset.state = state;
+      $("[data-status]", d).textContent = WORDS[state];
+      passage(d).dataset.state = state;
+      $("[data-act='approve']", d).setAttribute("aria-pressed", String(state === "approved"));
+      $("[data-act='exclude']", d).setAttribute("aria-pressed", String(state === "excluded"));
+    };
+    drafts.forEach((d) => {
+      set(d, "ready");
+      // Show which sentence a draft came from.
+      const point = (on) => passage(d).classList.toggle("is-source", on);
+      d.addEventListener("pointerenter", () => point(true));
+      d.addEventListener("pointerleave", () => point(false));
+      d.addEventListener("focusin", () => point(true));
+      d.addEventListener("focusout", () => point(false));
+      $$("button", d).forEach((b) => b.addEventListener("click", () => {
+        const want = b.dataset.act === "approve" ? "approved" : "excluded";
+        set(d, d.dataset.state === want ? "ready" : want);
+        live.textContent = WORDS[d.dataset.state];
+        sync();
+      }));
+    });
+    add.addEventListener("click", () => {
+      if (added) {
+        added = false;
+        drafts.forEach((d) => { d.hidden = false; set(d, "ready"); });
+        live.textContent = "Three drafts to check.";
+      } else {
+        const n = drafts.filter((d) => d.dataset.state === "approved").length;
+        added = true;
+        drafts.forEach((d) => { d.hidden = d.dataset.state !== "approved"; $("[data-status]", d).textContent = "Added to Biology"; });
+        live.textContent = `${cards(n)} added to Biology. The other drafts were not added.`;
+      }
+      root.classList.toggle("is-added", added);
+      sync();
+    });
+    sync();
+  }
+
   // ---------- Tape ----------
   function tape() {
     const root = $("#tape-demo");
@@ -408,5 +461,5 @@
     apply();
   }
 
-  steady(() => { themes(); hero(); tape(); desk(); watch(); });
+  steady(() => { themes(); hero(); source(); tape(); desk(); watch(); });
 })();
