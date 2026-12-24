@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sulci: write your answer before you flip the card</title>
-  <meta name="description" content="Sulci is a flashcard app for iPhone, iPad, Apple Watch and Mac. Write your answer by hand, turn your own notes into cards on your device, and open Anki decks. Free for 7 days, then one purchase. No subscription.">
+  <title>Sulci: flashcards you answer by hand, for iPhone, iPad and Mac</title>
+  <meta name="description" content="Write each flashcard answer by hand, make cards from your own notes, or bring your Anki decks. Free for 7 days, then $9.99 once. No subscription.">
   <meta name="apple-itunes-app" content="app-id=6833069058">
   <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="Sulci: write your answer before you flip the card">
+  <meta property="og:title" content="Sulci: flashcards you answer by hand">
   <meta property="og:description" content="Write answers by hand, make cards from your own notes on your device, and bring your decks from Anki. One purchase, no subscription.">
   <meta property="og:type" content="website">
   <!-- Absolute URLs: change the domain here when the custom domain goes live. -->
@@ -21,7 +21,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Sulci",
+    "url": "https://sulci.app/",
+    "image": "https://sulci.app/img/icon-192.png",
+    "description": "A flashcard app where you write your answer by hand before you see it.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "iOS 26, iPadOS 26, macOS 26, watchOS 26",
+    "offers": { "@type": "Offer", "price": "9.99", "priceCurrency": "USD" }
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.palette, .ink-hint, .theme-picker, .draft-actions, #source-add, #hero-show, #desk-show, #watch-show, #tape-reset, .tape { display: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,18 +67,18 @@
             <span class="step" data-step="reveal">Reveal<span class="stop">.</span></span>
             <span class="step" data-step="remember">Remember<span class="stop">.</span></span>
           </h1>
-          <p class="lede"><strong>Study your way.</strong> Write your answer by hand before you flip the card. Turn your own notes into flashcards, or bring the decks you already have.</p>
+          <p class="lede"><strong>Study your way.</strong> Sulci is a flashcard app where you write your answer by hand before you see it. Make cards from your own notes, or bring your decks from Anki. Each card comes back when it’s time to review.</p>
           <div class="cta-row">
             <a class="button" href="https://apps.apple.com/app/id6833069058">Get Sulci on the App Store</a>
             <a class="text-link" href="#create">Make cards from your notes</a>
           </div>
-          <p class="fine">For iPhone, iPad, Apple Watch and Mac. Free for 7 days, then $9.99 once. No subscription.</p>
+          <p class="fine">For iPhone, iPad, Apple Watch and Mac on version 26 or later. Free for 7 days, then $9.99 once. No subscription.</p>
         </div>
 
         <div class="demo" id="hero-demo" role="group" aria-label="Try a Sulci flashcard">
           <div class="card-app">
             <div class="card-top">
-              <span class="deck-name">Math</span>
+              <span class="deck-name">Exam Week</span>
               <span class="counter" id="hero-counter">1 / 3</span>
             </div>
             <div class="progress" aria-hidden="true"><span id="hero-progress"></span></div>
@@ -92,7 +106,7 @@
             </div>
 
             <div class="card-body">
-              <p class="prompt" id="hero-prompt"></p>
+              <p class="prompt" id="hero-prompt">Write “mountain” in Japanese</p>
               <div class="write-space" aria-hidden="true"></div>
               <div class="answer" id="hero-answer" hidden>
                 <p class="answer-main" id="hero-answer-main"></p>
@@ -113,7 +127,8 @@
                 <button class="rate" data-rate="3"><span class="rate-name">Easy</span><span class="rate-when"></span></button>
               </div>
               <div class="done" id="hero-done" hidden>
-                <p>That’s the deck for now. Sulci will bring each card back right before you’d forget it.</p>
+                <p>That’s the deck for now. Each card comes back when it’s due.</p>
+                <a class="button" href="https://apps.apple.com/app/id6833069058">Get Sulci on the App Store</a>
                 <button class="button button-soft" id="hero-again">Study these again</button>
               </div>
             </div>
@@ -130,6 +145,7 @@
         <div class="section-head">
           <h2 id="create-title">Your notes, turned into cards. On your device.</h2>
           <p class="section-lede">Choose a PDF, a photo, scanned pages or text. Apple Intelligence drafts the cards, and you decide which ones to keep.</p>
+          <p class="needs">Needs an iPhone 15 Pro, iPhone 16 or later, or an iPad or Mac with an M1 chip or later. <a href="#drafting-devices">See every device</a>. Everything else in Sulci works without it.</p>
         </div>
         <div class="source-demo" id="source-demo" role="group" aria-label="Try approving draft cards">
           <div class="handout">
@@ -143,47 +159,64 @@
             <ul class="draft-list">
               <li class="draft" data-draft="0">
                 <p class="draft-status"><span data-status>Ready to approve</span>, Basic</p>
-                <p class="draft-front">Does passive transport use ATP?</p>
+                <p class="draft-front" id="draft-0">Does passive transport use ATP?</p>
                 <p class="draft-back">No. It moves substances down their concentration gradient.</p>
-                <div class="draft-actions"><button data-act="approve" aria-pressed="false">Approve</button><button data-act="exclude" aria-pressed="false">Exclude</button></div>
+                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-0">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-0">Exclude</button></div>
               </li>
               <li class="draft" data-draft="1">
                 <p class="draft-status"><span data-status>Ready to approve</span>, Cloze</p>
-                <p class="draft-front">Channels called <span class="gap">[…]</span> speed up osmosis.</p>
+                <p class="draft-front" id="draft-1">Channels called <span class="gap">[…]</span> speed up osmosis.</p>
                 <p class="draft-back">aquaporins</p>
-                <div class="draft-actions"><button data-act="approve" aria-pressed="false">Approve</button><button data-act="exclude" aria-pressed="false">Exclude</button></div>
+                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-1">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-1">Exclude</button></div>
               </li>
               <li class="draft" data-draft="2">
                 <p class="draft-status"><span data-status>Ready to approve</span>, Basic</p>
-                <p class="draft-front">What does the sodium–potassium pump move for each ATP?</p>
+                <p class="draft-front" id="draft-2">What does the sodium–potassium pump move for each ATP?</p>
                 <p class="draft-back">Three sodium ions out and two potassium ions in.</p>
-                <div class="draft-actions"><button data-act="approve" aria-pressed="false">Approve</button><button data-act="exclude" aria-pressed="false">Exclude</button></div>
+                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-2">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-2">Exclude</button></div>
               </li>
             </ul>
             <button class="button button-wide" id="source-add" disabled>Approve a card to add it</button>
           </div>
           <p class="sr-only" aria-live="polite" id="source-live"></p>
         </div>
-        <p class="demo-help">This is a prepared example, so nothing is drafted on this page. In Sulci you can also edit each draft, see which parts of your source have no card yet, and make image occlusion cards from a picture in it.</p>
+        <p class="demo-help">These example cards were prepared in advance. In Sulci they’re drafted from your own file, and you can edit each one. You can also hide the labels in a picture from your source and name them one by one.</p>
 
         <div class="private" id="private">
           <div>
             <h3 class="private-title">Your material stays yours.</h3>
             <dl class="where">
               <div><dt>Your PDF, photo or text</dt><dd>Sulci reads it on your device. It isn’t sent to us or to a cloud service.</dd></div>
-              <div><dt>The drafts</dt><dd>Apple’s on-device model writes them. Unfinished drafts stay on that device and are never synced.</dd></div>
+              <div><dt>The drafts</dt><dd>Apple Intelligence writes them with the model built into your device, not on a server. Unfinished drafts stay on that device and are never synced.</dd></div>
               <div><dt>The cards you approve</dt><dd>They join your deck like any other card. They sync only if you turn sync on.</dd></div>
-              <div><dt>What we receive</dt><dd>Neither your material nor your cards. The app has no account, ads, tracking or analytics.</dd></div>
+              <div><dt>What we receive</dt><dd>None of your material and none of your cards. The app has no account, ads, tracking or analytics.</dd></div>
             </dl>
-            <p class="fine">Drafting needs a device that supports Apple Intelligence, with Apple Intelligence turned on and set to a supported language. Drafts can contain mistakes, so check each one. If you share only a web address, Sulci downloads that page to read it.</p>
+            <p class="fine">Drafting needs Apple Intelligence turned on, in a language it supports. Drafts can contain mistakes, so check each one. If you share only a web address, Sulci downloads that page to read it. <a href="privacy/">Read the Privacy Policy</a>.</p>
           </div>
           <img class="phone phone-top" src="img/app-create.webp" width="720" height="1565" alt="Create from Source on iPhone, with Choose a File, Choose Photos, Scan Pages and Paste, and a note that reading and drafting happen on this device." loading="lazy">
         </div>
       </div>
     </section>
 
+    <!-- Remember: the motto's third step, the scheduling itself. -->
+    <section class="section" id="remember" aria-labelledby="remember-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="remember-title">Review each card when it’s due.</h2>
+          <p class="section-lede">Tell Sulci how well you knew the answer. Cards you find hard come back sooner, and easy ones wait longer, so you study what’s due instead of the whole deck.</p>
+          <ul class="ticks">
+            <li>Each answer button can show when the card comes back.</li>
+            <li>Follow a heat map, streaks and Future Due in Stats.</li>
+            <li>Custom Study and filtered decks give you extra practice before a test.</li>
+            <li>Uses FSRS, the scheduler many Anki users know, or classic SM-2.</li>
+          </ul>
+        </div>
+        <img class="phone" src="img/app-decks.webp" width="720" height="1565" alt="Decks on iPhone: 44 cards due today, a 12-day streak, a Study button, and the decks with their due counts." loading="lazy">
+      </div>
+    </section>
+
     <!-- Coming from Anki: a real three-step sequence. -->
-    <section class="section" id="anki" aria-labelledby="anki-title">
+    <section class="section section-tint" id="anki" aria-labelledby="anki-title">
       <div class="wrap split">
         <div>
           <h2 id="anki-title">Already use Anki? You’re three steps from Sulci.</h2>
@@ -196,7 +229,8 @@
           </li>
           <li>
             <h3>Open it in Sulci</h3>
-            <p>On the welcome screen, choose Import a Deck for an .apkg or Restore or Move a Collection for a .colpkg. A deck import merges into your library. A collection restore replaces the selected profile’s library after you confirm.</p>
+            <p>On the welcome screen, choose Import a Deck for an .apkg or Restore or Move a Collection for a .colpkg. A deck import merges into your library.</p>
+            <p class="note"><strong>Restoring a collection replaces the selected profile’s library.</strong> Sulci asks before it does.</p>
           </li>
           <li>
             <h3>Keep studying</h3>
@@ -207,7 +241,7 @@
     </section>
 
     <!-- File compatibility: every row checked against the app's import and export code. -->
-    <section class="section section-tint" id="files" aria-labelledby="files-title">
+    <section class="section" id="files" aria-labelledby="files-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="files-title">Your decks move both ways.</h2>
@@ -222,7 +256,7 @@
             <tbody>
               <tr><th scope="row">Deck package <span class="ext">.apkg</span></th><td data-label="Open in Sulci"><span class="yes">Yes</span>, with optional scheduling and review history, plus images and audio included in the package</td><td data-label="Save from Sulci"><span class="yes">Yes</span>, any deck. Choose whether to include scheduling, deck options and media.</td></tr>
               <tr><th scope="row">Collection package <span class="ext">.colpkg</span></th><td data-label="Open in Sulci"><span class="yes">Yes</span>, restores a whole collection after you review what will change</td><td data-label="Save from Sulci"><span class="yes">Yes</span>, as full backups. Include media and save a copy to a folder you choose.</td></tr>
-              <tr><th scope="row">Text <span class="ext">.csv</span> <span class="ext">.tsv</span></th><td data-label="Open in Sulci"><span class="yes">Yes</span>, as new notes</td><td data-label="Save from Sulci"><span class="no">No</span></td></tr>
+              <tr><th scope="row">Text <span class="ext">.csv</span> <span class="ext">.tsv</span></th><td data-label="Open in Sulci"><span class="yes">Yes</span>, as new notes</td><td data-label="Save from Sulci"><span class="yes">Yes</span>, notes as .tsv, with their fields, tags, deck and note type</td></tr>
             </tbody>
           </table>
         </div>
@@ -231,7 +265,7 @@
     </section>
 
     <!-- Pricing -->
-    <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <section class="section section-tint" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="pricing-title">Buy it once. No subscription.</h2>
@@ -263,28 +297,28 @@
     </section>
 
     <!-- Write on Card with tape: second interactive. -->
-    <section class="section section-tint" id="features" aria-labelledby="tape-title">
+    <section class="section" id="features" aria-labelledby="tape-title">
       <div class="wrap split split-reverse">
         <div class="tape-demo" id="tape-demo">
           <div class="kanji-card">
             <p class="kanji-deck">Japanese Kanji</p>
             <p class="kanji" lang="ja">山</p>
             <dl class="kanji-fields">
-              <div><dt>Reading</dt><dd><span lang="ja">やま</span>, yama</dd><button class="tape" data-label="Reading" aria-pressed="false"></button></div>
-              <div><dt>Meaning</dt><dd>mountain</dd><button class="tape tape-b" data-label="Meaning" aria-pressed="false"></button></div>
-              <div><dt>Example</dt><dd><span lang="ja">富士山</span>, Mount Fuji</dd><button class="tape tape-c" data-label="Example" aria-pressed="false"></button></div>
+              <div><dt>Reading</dt><dd><span class="taped"><span lang="ja">やま</span>, yama</span><button class="tape" aria-label="Reading, tape" aria-pressed="false"></button></dd></div>
+              <div><dt>Meaning</dt><dd><span class="taped">mountain</span><button class="tape tape-b" aria-label="Meaning, tape" aria-pressed="false"></button></dd></div>
+              <div><dt>Example</dt><dd><span class="taped"><span lang="ja">富士山</span>, Mount Fuji</span><button class="tape tape-c" aria-label="Example, tape" aria-pressed="false"></button></dd></div>
             </dl>
           </div>
+          <p class="fine">Tap a strip to peek. In Sulci, you write your answer on it first.</p>
           <button class="button button-soft" id="tape-reset">Lay the tape again</button>
         </div>
         <div>
           <h2 id="tape-title">Tape over the answer. Write on the tape.</h2>
-          <p class="section-lede">On iPhone and iPad, Write on Card lets you lay tape over part of a card and write your answer right on the strip. Then reveal and compare: peel the tape back, show the answer, and Compare with Answer lays your writing over it.</p>
+          <p class="section-lede">On iPhone and iPad, lay tape over part of a card and write your answer right on the strip. Then show the answer, peel the tape back and compare.</p>
           <ul class="ticks">
             <li>On cloze and image occlusion cards, Tape All Answers lays a strip over every answer and mask.</li>
             <li>Tap a strip to peek. A peeled strip keeps what you wrote on it.</li>
-            <li>Share a card with your writing on it.</li>
-            <li>Hold still at the end of a stroke to snap it into a clean shape.</li>
+            <li>Compare with Answer lays your writing over the answer.</li>
             <li>Use your finger or Apple Pencil.</li>
           </ul>
         </div>
@@ -292,7 +326,7 @@
     </section>
 
     <!-- Sketchpad and palette: plain, dense text. -->
-    <section class="section" aria-labelledby="pad-title">
+    <section class="section section-tint" aria-labelledby="pad-title">
       <div class="wrap split">
         <div>
           <h2 id="pad-title">A whole pencil case on iPhone and iPad.</h2>
@@ -303,30 +337,12 @@
             <li>Pen</li><li>Monoline</li><li>Fountain Pen</li><li>Pencil</li><li>Crayon</li><li>Watercolor</li><li>Highlighter</li><li>Eraser</li><li>Lasso</li><li>Ruler</li><li>Reed Pen</li>
           </ul>
           <ul class="ticks">
-            <li>Each ink keeps its own color. Save your favorite pens, with width, color and opacity, in Saved Pens.</li>
+            <li>Save your favorite pens, with width, color and opacity.</li>
             <li>Add text, photos and files from the + menu, or paste and drop them onto the page. Text stays sharp when you zoom.</li>
-            <li>Clear a page by mistake? Undo brings it back.</li>
             <li>On iPad, squeeze Apple Pencil to open the tools right at its tip, or draw with the Pencil only so your finger scrolls.</li>
             <li>On supported wide layouts, the card and your page can sit side by side.</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- Remember: the motto's third step, the scheduling itself. -->
-    <section class="section section-tint" id="remember" aria-labelledby="remember-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="remember-title">Each card comes back right before you’d forget it.</h2>
-          <p class="section-lede">Rate each card Again, Hard, Good or Easy. FSRS, or classic SM-2 if you prefer, plans the next review, so you only study what’s due.</p>
-          <ul class="ticks">
-            <li>Each answer button can show when the card comes back.</li>
-            <li>Follow a heat map, streaks and Future Due in Stats.</li>
-            <li>Custom Study and filtered decks give you extra practice before a test.</li>
-            <li>Bring your review history from Anki, and take it back again.</li>
-          </ul>
-        </div>
-        <img class="phone" src="img/app-decks.webp" width="720" height="1565" alt="Decks on iPhone: 44 cards due today, a 12-day streak, a Study button, and the decks with their due counts." loading="lazy">
       </div>
     </section>
 
@@ -378,7 +394,6 @@
           <li>Drop a supported deck, backup or note file on the window, or use File › Import.</li>
           <li>Make cards from a PDF, photo or text on your Mac, too.</li>
           <li>Your drawings stay on the iPhone or iPad.</li>
-          <li>One purchase covers iPhone, iPad, Apple Watch and Mac on your Apple Account.</li>
         </ul>
       </div>
     </section>
@@ -391,7 +406,7 @@
             <div class="watch-screen">
               <p class="watch-deck">Math</p>
               <p class="watch-counts"><span class="c-new">1</span> <span class="c-learn">2</span> <span class="c-review">1</span></p>
-              <p class="watch-prompt" id="watch-prompt"></p>
+              <p class="watch-prompt" id="watch-prompt">Slope between (1, 2) and (3, 8)</p>
               <p class="watch-answer" id="watch-answer" hidden></p>
               <button class="watch-show" id="watch-show">Show Answer</button>
               <div class="watch-rates" id="watch-rates" hidden>
@@ -426,8 +441,7 @@
         </div>
         <ul class="ticks">
           <li>Your cards live in your own private iCloud database, under your Apple Account. Sulci runs no server and can’t see them.</li>
-          <li>With Sync Automatically on, Sulci syncs when it opens, when you leave with changes to send, and when you return after at least 10 minutes away. If media is still pending, you can retry it separately.</li>
-          <li>Use Sync Settings with iCloud to control whether saved pens, saved searches and supported preferences follow you too.</li>
+          <li>Choose whether your saved pens, saved searches and settings follow you too.</li>
           <li>Apple Watch gets its cards from your iPhone, so it stays in step as well.</li>
           <li>Sync is optional. Sulci works the same with it off, and you can use a compatible HTTPS server instead.</li>
         </ul>
@@ -457,20 +471,23 @@
         <div class="section-head">
           <h2 id="more-title">And the rest of what serious study needs.</h2>
         </div>
+        <details class="all-features">
+        <summary>See all features</summary>
         <div class="feature-groups">
           <section aria-labelledby="g-review"><h3 id="g-review">Review</h3>
-            <ul><li>FSRS or SM-2 scheduling, with answer buttons that can show when the card returns</li><li>Undo and Redo your last answers</li><li>Choose which buttons sit on the review bar</li><li>Speak Card in the voice and language you pick</li><li>Custom Study for extra new cards, forgotten cards or review ahead</li></ul></section>
+            <ul><li>Undo and Redo your last answers</li><li>Choose which buttons sit on the review bar</li><li>Custom Study for extra new cards, forgotten cards or review ahead</li></ul></section>
           <section aria-labelledby="g-make"><h3 id="g-make">Make cards</h3>
             <ul><li>Rich-text, cloze and image occlusion notes</li><li>Photos, camera and Scan Text in the editor on iPhone and iPad</li><li>Send a page, PDF or text to Sulci from the share sheet</li><li>Save a Card from Siri and Shortcuts</li><li>Import CSV and TSV with field mapping</li><li>Find and Replace across notes</li><li>Find Duplicates</li><li>A filtered deck from any search</li></ul></section>
           <section aria-labelledby="g-habit"><h3 id="g-habit">Build the habit</h3>
             <ul><li>A heat map, streaks and Future Due in Stats, with PDF export</li><li>Due Cards on your Home Screen and Lock Screen, and a Word Spotlight widget</li><li>A Due Cards complication for your Apple Watch face</li><li>Find your decks in Spotlight</li><li>Lockdown: pause the apps you choose with Screen Time until you meet your study goal</li><li>Follow your goal in a Live Activity</li></ul></section>
           <section aria-labelledby="g-input"><h3 id="g-input">Study your way</h3>
-            <ul><li><a href="support/#keyboard-shortcuts">Hardware keyboard shortcuts</a> on iPhone, iPad and Mac</li><li><a href="support/#apple-shortcuts">Apple Shortcuts actions</a> for studying, adding cards, opening sync and checking what’s due</li><li>Swipe gestures</li><li>Bluetooth game controllers</li><li>Apple Pencil and Scribble</li><li>Apple Watch as a remote</li></ul></section>
+            <ul><li><a href="support/#keyboard-shortcuts">Hardware keyboard shortcuts</a> on iPhone, iPad and Mac</li><li><a href="support/#apple-shortcuts">Apple Shortcuts actions</a> for studying, adding cards, opening sync and checking what’s due</li><li>Swipe gestures</li><li>Apple Pencil and Scribble</li></ul></section>
           <section aria-labelledby="g-access"><h3 id="g-access">For everyone</h3>
             <ul><li>VoiceOver labels for review and drawing controls</li><li>Increase Contrast and Reduce Motion</li><li>Large text that reflows</li><li>Right-to-left languages</li></ul></section>
           <section aria-labelledby="g-private"><h3 id="g-private">Yours, privately</h3>
-            <ul><li>No account needed</li><li>iCloud sync between iPhone, iPad and Mac</li><li>No ads, tracking or analytics</li><li>Automatic local collection backups</li><li>Optional daily media-inclusive copies to a folder you choose</li><li>Or sync with a compatible HTTPS server</li></ul></section>
+            <ul><li>No account needed</li><li>No ads, tracking or analytics</li><li>Automatic local collection backups</li><li>Optional daily media-inclusive copies to a folder you choose</li><li>Or sync with a compatible HTTPS server</li></ul></section>
         </div>
+        </details>
       </div>
     </section>
 
@@ -506,9 +523,21 @@
           <summary>Is my material private when Sulci makes cards from it?</summary>
           <p>Yes. Create from Source reads your file, photo or text on your device, and Apple’s on-device model drafts the cards there. The document isn’t sent to us or to a cloud service. Unfinished drafts stay on that device. Cards you approve are kept like any other card, so they sync only if you turn sync on. If you share only a web address, Sulci downloads that page to read it.</p>
         </details>
-        <details>
+        <details id="drafting-devices">
           <summary>Which devices can draft cards for me?</summary>
           <p>Devices that support Apple Intelligence: iPhone 15 Pro, iPhone 16 or later, iPhone Air, iPad with M1 or later, iPad mini with A17 Pro or later, and Mac with Apple silicon. Apple Intelligence must be turned on, in a language it supports. <a href="https://support.apple.com/121115">See Apple’s full list</a>. Everything else in Sulci works without it.</p>
+        </details>
+        <details>
+          <summary>Does Sulci check my handwriting?</summary>
+          <p>No. You compare your answer with the card and rate how well you knew it.</p>
+        </details>
+        <details>
+          <summary>Can I bring sets from another flashcard app?</summary>
+          <p>Yes, if it can export them as a CSV or TSV text file. Sulci imports each row as a new note, and you choose which column goes in which field.</p>
+        </details>
+        <details>
+          <summary>What changes if I move from Anki?</summary>
+          <p>A deck package brings your notes, note types, card templates, styling, tags and media. Templates with JavaScript run in the card view. Anki add-ons don’t work in Sulci, and Sulci doesn’t sync with AnkiWeb. You can export your decks as .apkg and go back at any time.</p>
         </details>
         <details>
           <summary>Will my Anki review history come with me?</summary>
@@ -553,7 +582,7 @@
       <div class="wrap closer-row">
         <img src="img/icon-192.png" alt="" width="96" height="96" class="closer-icon" loading="lazy">
         <div>
-          <h2 id="closer-title">Bring your decks. Pick up a pen.</h2>
+          <h2 id="closer-title">Bring your notes or your decks. Pick up a pen.</h2>
           <p>Try Sulci free for 7 days. Buy it once if it’s for you.</p>
         </div>
         <a class="button" href="https://apps.apple.com/app/id6833069058">Get Sulci</a>
