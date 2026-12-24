@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sulci: flashcards you answer by hand, for iPhone, iPad and Mac</title>
-  <meta name="description" content="Write each flashcard answer by hand, make cards from your own notes, or bring your Anki decks. Free for 7 days, then $9.99 once. No subscription.">
+  <meta name="description" content="Write each flashcard answer by hand, make your own cards, or bring your Anki decks. Free for 7 days, then $9.99 once. No subscription.">
   <meta name="apple-itunes-app" content="app-id=6833069058">
   <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Sulci: flashcards you answer by hand">
-  <meta property="og:description" content="Write answers by hand, make cards from your own notes on your device, and bring your decks from Anki. One purchase, no subscription.">
+  <meta property="og:description" content="Write answers by hand, and bring your decks from Anki. One purchase, no subscription.">
   <meta property="og:type" content="website">
   <!-- Absolute URLs: change the domain here when the custom domain goes live. -->
   <link rel="canonical" href="https://sulci.app/">
@@ -47,7 +47,6 @@
         <span>Sulci</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="#create">Make cards</a>
         <a href="#anki">Bring decks</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
@@ -67,10 +66,10 @@
             <span class="step" data-step="reveal">Reveal<span class="stop">.</span></span>
             <span class="step" data-step="remember">Remember<span class="stop">.</span></span>
           </h1>
-          <p class="lede"><strong>Study your way.</strong> Sulci is a flashcard app where you write your answer by hand before you see it. Make cards from your own notes, or bring your decks from Anki. Each card comes back when it’s time to review.</p>
+          <p class="lede"><strong>Study your way.</strong> Sulci is a flashcard app where you write your answer by hand before you see it. Make your own cards, or bring your decks from Anki. Each card comes back when it’s time to review.</p>
           <div class="cta-row">
             <a class="button" href="https://apps.apple.com/app/id6833069058">Get Sulci on the App Store</a>
-            <a class="text-link" href="#create">Make cards from your notes</a>
+            <a class="text-link" href="#files">See which Anki files it opens</a>
           </div>
           <p class="fine">For iPhone, iPad, Apple Watch and Mac on version 26 or later. Free for 7 days, then $9.99 once. No subscription.</p>
         </div>
@@ -139,67 +138,8 @@
       </div>
     </section>
 
-    <!-- Create from Source: a worked example with the app's own labels. Privacy lines checked against Gyri/Create in 1.1. -->
-    <section class="section section-tint" id="create" aria-labelledby="create-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="create-title">Your notes, turned into cards. On your device.</h2>
-          <p class="section-lede">Choose a PDF, a photo, scanned pages or text. Apple Intelligence drafts the cards, and you decide which ones to keep.</p>
-          <p class="needs">Needs an iPhone 15 Pro, iPhone 16 or later, or an iPad or Mac with an M1 chip or later. <a href="#drafting-devices">See every device</a>. Everything else in Sulci works without it.</p>
-        </div>
-        <div class="source-demo" id="source-demo" role="group" aria-label="Try approving draft cards">
-          <div class="handout">
-            <p class="handout-name">Membrane Transport.pdf</p>
-            <h3>Transport across the cell membrane</h3>
-            <p><mark data-from="0">Passive transport moves substances down their concentration gradient and uses no ATP.</mark> Oxygen and carbon dioxide pass directly through the bilayer.</p>
-            <p><mark data-from="1">Channels called aquaporins speed up osmosis.</mark> Water moves toward the higher solute concentration.</p>
-            <p>Active transport needs energy. <mark data-from="2">The sodium–potassium pump uses one ATP to move three sodium ions out of the cell and two potassium ions in.</mark></p>
-          </div>
-          <div class="drafts">
-            <ul class="draft-list">
-              <li class="draft" data-draft="0">
-                <p class="draft-status"><span data-status>Ready to approve</span>, Basic</p>
-                <p class="draft-front" id="draft-0">Does passive transport use ATP?</p>
-                <p class="draft-back">No. It moves substances down their concentration gradient.</p>
-                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-0">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-0">Exclude</button></div>
-              </li>
-              <li class="draft" data-draft="1">
-                <p class="draft-status"><span data-status>Ready to approve</span>, Cloze</p>
-                <p class="draft-front" id="draft-1">Channels called <span class="gap">[…]</span> speed up osmosis.</p>
-                <p class="draft-back">aquaporins</p>
-                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-1">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-1">Exclude</button></div>
-              </li>
-              <li class="draft" data-draft="2">
-                <p class="draft-status"><span data-status>Ready to approve</span>, Basic</p>
-                <p class="draft-front" id="draft-2">What does the sodium–potassium pump move for each ATP?</p>
-                <p class="draft-back">Three sodium ions out and two potassium ions in.</p>
-                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-2">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-2">Exclude</button></div>
-              </li>
-            </ul>
-            <button class="button button-wide" id="source-add" disabled>Approve a card to add it</button>
-          </div>
-          <p class="sr-only" aria-live="polite" id="source-live"></p>
-        </div>
-        <p class="demo-help">These example cards were prepared in advance. In Sulci they’re drafted from your own file, and you can edit each one. You can also hide the labels in a picture from your source and name them one by one.</p>
-
-        <div class="private" id="private">
-          <div>
-            <h3 class="private-title">Your material stays yours.</h3>
-            <dl class="where">
-              <div><dt>Your PDF, photo or text</dt><dd>Sulci reads it on your device. It isn’t sent to us or to a cloud service.</dd></div>
-              <div><dt>The drafts</dt><dd>Apple Intelligence writes them with the model built into your device, not on a server. Unfinished drafts stay on that device and are never synced.</dd></div>
-              <div><dt>The cards you approve</dt><dd>They join your deck like any other card. They sync only if you turn sync on.</dd></div>
-              <div><dt>What we receive</dt><dd>None of your material and none of your cards. The app has no account, ads, tracking or analytics.</dd></div>
-            </dl>
-            <p class="fine">Drafting needs Apple Intelligence turned on, in a language it supports. Drafts can contain mistakes, so check each one. If you share only a web address, Sulci downloads that page to read it. <a href="privacy/">Read the Privacy Policy</a>.</p>
-          </div>
-          <img class="phone phone-top" src="img/app-create.webp" width="720" height="1565" alt="Create from Source on iPhone, with Choose a File, Choose Photos, Scan Pages and Paste, and a note that reading and drafting happen on this device." loading="lazy">
-        </div>
-      </div>
-    </section>
-
     <!-- Remember: the motto's third step, the scheduling itself. -->
-    <section class="section" id="remember" aria-labelledby="remember-title">
+    <section class="section section-tint" id="remember" aria-labelledby="remember-title">
       <div class="wrap split">
         <div>
           <h2 id="remember-title">Review each card when it’s due.</h2>
@@ -216,7 +156,7 @@
     </section>
 
     <!-- Coming from Anki: a real three-step sequence. -->
-    <section class="section section-tint" id="anki" aria-labelledby="anki-title">
+    <section class="section" id="anki" aria-labelledby="anki-title">
       <div class="wrap split">
         <div>
           <h2 id="anki-title">Already use Anki? You’re three steps from Sulci.</h2>
@@ -241,7 +181,7 @@
     </section>
 
     <!-- File compatibility: every row checked against the app's import and export code. -->
-    <section class="section" id="files" aria-labelledby="files-title">
+    <section class="section section-tint" id="files" aria-labelledby="files-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="files-title">Your decks move both ways.</h2>
@@ -265,7 +205,7 @@
     </section>
 
     <!-- Pricing -->
-    <section class="section section-tint" id="pricing" aria-labelledby="pricing-title">
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="pricing-title">Buy it once. No subscription.</h2>
@@ -297,7 +237,7 @@
     </section>
 
     <!-- Write on Card with tape: second interactive. -->
-    <section class="section" id="features" aria-labelledby="tape-title">
+    <section class="section section-tint" id="features" aria-labelledby="tape-title">
       <div class="wrap split split-reverse">
         <div class="tape-demo" id="tape-demo">
           <div class="kanji-card">
@@ -326,7 +266,7 @@
     </section>
 
     <!-- Sketchpad and palette: plain, dense text. -->
-    <section class="section section-tint" aria-labelledby="pad-title">
+    <section class="section" aria-labelledby="pad-title">
       <div class="wrap split">
         <div>
           <h2 id="pad-title">A whole pencil case on iPhone and iPad.</h2>
@@ -342,6 +282,65 @@
             <li>On iPad, squeeze Apple Pencil to open the tools right at its tip, or draw with the Pencil only so your finger scrolls.</li>
             <li>On supported wide layouts, the card and your page can sit side by side.</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create from Source: a worked example with the app's own labels. Privacy lines checked against Gyri/Create in 1.1. -->
+    <section class="section section-tint" id="create" aria-labelledby="create-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="create-title">A first draft from your notes. You check it.</h2>
+          <p class="section-lede">Choose a PDF, a photo, scanned pages or text. Apple Intelligence suggests cards from it on your device. Some will be wrong, so compare each one with your source before you keep it.</p>
+          <p class="needs">Needs an iPhone 15 Pro, iPhone 16 or later, or an iPad or Mac with an M1 chip or later. <a href="#drafting-devices">See every device</a>. Everything else in Sulci works without it.</p>
+        </div>
+        <div class="source-demo" id="source-demo" role="group" aria-label="Try approving draft cards">
+          <div class="handout">
+            <p class="handout-name">Membrane Transport.pdf</p>
+            <h3>Transport across the cell membrane</h3>
+            <p><mark data-from="0">Passive transport moves substances down their concentration gradient and uses no ATP.</mark> Oxygen and carbon dioxide pass directly through the bilayer.</p>
+            <p><mark data-from="1">Channels called aquaporins speed up osmosis.</mark> Water moves toward the higher solute concentration.</p>
+            <p>Active transport needs energy. <mark data-from="2">The sodium–potassium pump uses one ATP to move three sodium ions out of the cell and two potassium ions in.</mark></p>
+          </div>
+          <div class="drafts">
+            <ul class="draft-list">
+              <li class="draft" data-draft="0">
+                <p class="draft-status"><span data-status>Ready to approve</span>, Basic</p>
+                <p class="draft-front" id="draft-0">Does passive transport use ATP?</p>
+                <p class="draft-back">No. It moves substances down their concentration gradient.</p>
+                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-0">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-0">Exclude</button></div>
+              </li>
+              <li class="draft" data-draft="1">
+                <p class="draft-status"><span data-status>Ready to approve</span>, Cloze</p>
+                <p class="draft-front" id="draft-1">Channels called <span class="gap">[…]</span> speed up osmosis.</p>
+                <p class="draft-back">aquaporins</p>
+                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-1">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-1">Exclude</button></div>
+              </li>
+              <li class="draft" data-draft="2">
+                <p class="draft-status"><span data-status>Ready to approve</span>, Basic</p>
+                <p class="draft-front" id="draft-2">What does the sodium–potassium pump move for each ATP?</p>
+                <p class="draft-back">Two sodium ions out and three potassium ions in.</p>
+                <div class="draft-actions"><button data-act="approve" aria-pressed="false" aria-describedby="draft-2">Approve</button><button data-act="exclude" aria-pressed="false" aria-describedby="draft-2">Exclude</button></div>
+              </li>
+            </ul>
+            <button class="button button-wide" id="source-add" disabled>Approve a card to add it</button>
+          </div>
+          <p class="sr-only" aria-live="polite" id="source-live"></p>
+        </div>
+        <p class="demo-help">We wrote these examples, and one is wrong on purpose. Check them against the page and exclude the mistake. In Sulci, you can also edit a draft to correct it. You can also hide the labels in a picture from your source and name them one by one.</p>
+
+        <div class="private" id="private">
+          <div>
+            <h3 class="private-title">Your material stays yours.</h3>
+            <dl class="where">
+              <div><dt>Your PDF, photo or text</dt><dd>Sulci reads it on your device. It isn’t sent to us or to a cloud service.</dd></div>
+              <div><dt>The drafts</dt><dd>Apple Intelligence writes them with the model built into your device, not on a server. Unfinished drafts stay on that device and are never synced.</dd></div>
+              <div><dt>The cards you approve</dt><dd>They join your deck like any other card. They sync only if you turn sync on.</dd></div>
+              <div><dt>What we receive</dt><dd>None of your material and none of your cards. The app has no account, ads, tracking or analytics.</dd></div>
+            </dl>
+            <p class="fine">Drafting needs Apple Intelligence turned on, in a language it supports. If you share only a web address, Sulci downloads that page to read it. <a href="privacy/">Read the Privacy Policy</a>.</p>
+          </div>
+          <img class="phone phone-top" src="img/app-create.webp" width="720" height="1565" alt="Create from Source on iPhone, with Choose a File, Choose Photos, Scan Pages and Paste, and a note that reading and drafting happen on this device." loading="lazy">
         </div>
       </div>
     </section>
@@ -392,7 +391,7 @@
           <li>Keyboard shortcuts you can change, in Settings › Keyboard Shortcuts.</li>
           <li>Browse is a sortable table with saved searches, marked notes and its own window.</li>
           <li>Drop a supported deck, backup or note file on the window, or use File › Import.</li>
-          <li>Make cards from a PDF, photo or text on your Mac, too.</li>
+          <li>Draft cards from a PDF, photo or text on your Mac, too.</li>
           <li>Your drawings stay on the iPhone or iPad.</li>
         </ul>
       </div>
@@ -582,7 +581,7 @@
       <div class="wrap closer-row">
         <img src="img/icon-192.png" alt="" width="96" height="96" class="closer-icon" loading="lazy">
         <div>
-          <h2 id="closer-title">Bring your notes or your decks. Pick up a pen.</h2>
+          <h2 id="closer-title">Bring your decks. Pick up a pen.</h2>
           <p>Try Sulci free for 7 days. Buy it once if it’s for you.</p>
         </div>
         <a class="button" href="https://apps.apple.com/app/id6833069058">Get Sulci</a>
