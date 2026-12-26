@@ -354,7 +354,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; font-weight: 700; margin-bottom: .35e
 .mac-bar i:nth-child(2) { background: #FEBC2E; } .mac-bar i:nth-child(3) { background: #28C840; }
 .mac-bar span { margin: 0 auto; transform: translateX(-24px); }
 .mac-card { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; }
-.mac-prompt { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; margin: 0 0 .4rem; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.mac-prompt { font-size: clamp(1.5rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.1; margin: 0 0 .4rem; }
 .mac-answer { font-size: 1.3rem; margin: .2rem 0; }
 .mac-status { font-size: .85rem; color: var(--text-2); margin: .6rem 0 0; }
 
