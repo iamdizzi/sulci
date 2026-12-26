@@ -158,8 +158,8 @@
 
   // ---------- Hero: a three-card review ----------
   const HERO_CARDS = [
-    { prompt: "Write “mountain” in Japanese", answer: '<span lang="ja">山</span>', note: "やま, yama", when: ["1m", "6m", "10m", "4d"], counts: [1, 1, 1] },
-    { prompt: 'Simplify: <span class="math">x</span>³ · <span class="math">x</span>⁴', answer: '<span class="math">x</span>⁷', note: "Add the exponents: 3 + 4 = 7.", when: ["1m", "8m", "1d", "3d"], counts: [0, 1, 1] },
+    { prompt: 'Simplify: <span class="math">x</span>³ · <span class="math">x</span>⁴', answer: '<span class="math">x</span>⁷', note: "Add the exponents: 3 + 4 = 7.", when: ["1m", "6m", "10m", "4d"], counts: [1, 1, 1] },
+    { prompt: "Write “mountain” in Japanese", answer: '<span lang="ja">山</span>', note: "やま, yama", when: ["1m", "8m", "1d", "3d"], counts: [0, 1, 1] },
     { prompt: "Normal resting heart rate for an adult?", answer: "60 to 100", note: "beats per minute", when: ["10m", "1d", "3d", "8d"], counts: [0, 0, 1] },
   ];
   const RATE_NAMES = ["Again", "Hard", "Good", "Easy"];
@@ -353,9 +353,9 @@
 
   // ---------- Mac + companion pad ----------
   const DESK_CARDS = [
-    { prompt: "川", answer: "かわ, kawa: river" },
-    { prompt: "火", answer: "ひ, hi: fire" },
-    { prompt: "木", answer: "き, ki: tree" },
+    { prompt: "Sodium", answer: "Na" },
+    { prompt: "Potassium", answer: "K" },
+    { prompt: "Iron", answer: "Fe" },
   ];
   function desk() {
     const root = $("#desk-demo");
